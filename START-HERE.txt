@@ -1,0 +1,50 @@
+GATE CSE PYQ PRACTICE APP - the complete project
+================================================
+
+Everything is in this one archive. Extract it and you have the whole thing:
+
+  index.html                the app (UI + quiz engine + progress saving)
+  data/pyq.json             2,937 questions - loaded when served over http
+  data/pyq.js               the same archive for opening by double-click
+  data/img/                 768 question figures
+  data/official_keys.json   the 8 published IIT answer keys, as JSON
+  data/*.py                 the pipeline that builds the archive from the official PDFs
+  README.md                 what it is, how to rebuild it, how to deploy it
+  PUBLISH-STEPS.md          step-by-step GitHub upload + Pages enablement
+  CREDITS.md                provenance of every field, and the known gaps
+  LICENSE                   source-available, personal non-commercial use
+  test_app.js test_keys.js test_modes.js fallback_test.js verify_repair.js
+  scripts/                  stage-commits.sh, push.sh, make_standalone.py, tests
+  .gitignore .nojekyll package.json serve.py .vscode/
+  deploy/index.html         ALTERNATIVE: one self-contained file (10 MB) with the
+                            questions AND the figures baked in - nothing else needed
+
+RUN IT NOW (no install, no internet)
+  double-click index.html          or          python3 -m http.server 8000
+  badge must read: 2,937 real PYQs
+
+UPLOAD IT TO GITHUB - two ways, pick one
+
+  A. folder route (real repo, rebuildable, what PUBLISH-STEPS.md describes)
+     git init -b main
+     bash scripts/stage-commits.sh          # 12 readable commits
+     bash scripts/push.sh                   # sets origin, renames master->main, pushes
+     then Settings -> Pages -> Deploy from a branch -> main -> / (root) -> Save
+
+  B. single-file route (fastest; upload 2 files in the browser, no git)
+     copy deploy/index.html and .nojekyll into a new empty repository via
+     "uploading an existing file", then enable Pages the same way.
+
+CHECK THE LIVE SITE
+  badge "2,937 real PYQs" | GATE 2023 shows 65 questions and Q2 = "Marks to all"
+  | GATE 2014 Set 1 Q13 shows its figure | footer: Built by Ashutosh Yadav
+
+VERIFY THE ANSWERS YOURSELF (needs: npm install jsdom)
+  node test_keys.js                                  # 12 checks vs the published IIT keys
+  node test_app.js && node test_modes.js && node fallback_test.js
+  NODE_PATH=./node_modules node scripts/test_standalone.js
+
+Nothing here needs a server, framework, build step or internet connection at runtime.
+
+Questions (c) IIT / NCB-GATE, Ministry of Education, Government of India.
+Built by Ashutosh Yadav - github.com/AshutoshYadav-75 - see LICENSE and CREDITS.md.

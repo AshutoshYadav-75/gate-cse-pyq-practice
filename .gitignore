@@ -1,0 +1,17 @@
+# dependencies (test-only; the app itself has none)
+node_modules/
+package-lock.json
+
+# large inputs that are not needed to run or serve the app
+data/pdf/
+data/source_anipriyo.json
+data/source_gateqa.json
+data/__pycache__/
+__pycache__/
+
+# build artefacts
+standalone/
+deploy/
+*.zip
+index.html.bak
+*.log

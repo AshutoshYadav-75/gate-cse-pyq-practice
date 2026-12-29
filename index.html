@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<!--
+  GATE CSE PYQ Practice - yearwise, subjectwise and mock tests from official GATE CS papers.
+
+  Copyright (c) 2026 Ashutosh Yadav  -  https://github.com/AshutoshYadav-75
+  Source-available for personal, non-commercial use only. See the LICENSE file.
+  Please do not remove or edit this notice, the <footer class="credit"> block below, or the
+  author / license / repository fields inside data/pyq.json.
+
+  Question content belongs to IIT / NCB-GATE (Ministry of Education, Government of India).
+  Unofficial student project - not affiliated with or endorsed by any GATE organising institute.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATE PYQ Practice — Yearwise • Subjectwise • Mock Test</title>
+<meta name="app-build" content="gate-cse-pyq-archive-v4">
+<meta name="author" content="Ashutosh Yadav">
+<meta name="copyright" content="(c) 2026 Ashutosh Yadav">
+<meta name="license" content="Source-available, non-commercial - see LICENSE">
+<link rel="canonical" href="https://AshutoshYadav-75.github.io/gate-cse-pyq/">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#f1f5f9; --card:#ffffff; --dark:#0f172a; --dark2:#1e293b;
+    --primary:#4f46e5; --primary2:#6366f1; --accent:#f59e0b; --accent2:#f97316;
+    --green:#22c55e; --red:#ef4444; --purple:#a855f7; --orange:#f97316;
+    --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --radius:16px;
+    --shadow:0 4px 24px rgba(15,23,42,.08); --shadow2:0 8px 32px rgba(15,23,42,.12);
+  }
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none}
+  input,select{font-family:inherit}
+  /* HEADER */
+  .header{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;box-shadow:0 2px 16px rgba(0,0,0,.25)}
+  .header-inner{max-width:1280px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-badge{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff;flex-shrink:0}
+  .logo h1{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .logo p{font-size:11px;color:#94a3b8;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .nav{display:flex;gap:4px;align-items:center}
+  .nav button{background:transparent;color:#cbd5e1;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:600;transition:.15s}
+  .nav button:hover{background:#1e293b;color:#fff}
+  .nav button.active{background:var(--primary);color:#fff}
+  .header-right{display:flex;align-items:center;gap:10px}
+  .countdown{background:#1e293b;border:1px solid #334155;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#fbbf24;white-space:nowrap}
+  .countdown span{color:#94a3b8;font-weight:600}
+  /* LAYOUT */
+  .container{max-width:1280px;margin:0 auto;padding:24px 20px 40px}
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,#1e1b4b 55%,#312e81 100%);border-radius:20px;padding:32px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow2)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.35),transparent 70%)}
+  .hero::before{content:"";position:absolute;right:120px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.4),transparent 70%)}
+  .hero-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:28px;position:relative;z-index:1;align-items:center}
+  .hero h2{font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.03em}
+  .hero h2 em{font-style:normal;color:#fbbf24}
+  .hero p{color:#cbd5e1;margin:12px 0 20px;font-size:15px;max-width:560px}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;transition:.15s;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#0f172a}
+  .btn-primary:hover{background:#fbbf24;transform:translateY(-1px)}
+  .btn-white{background:#fff;color:var(--dark)}
+  .btn-white:hover{background:#f1f5f9}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-dark:hover{background:#1e293b}
+  .btn-outline{background:transparent;border-color:var(--border);color:var(--text)}
+  .btn-outline:hover{background:#f8fafc}
+  .btn-indigo{background:var(--primary);color:#fff}
+  .btn-indigo:hover{background:#4338ca}
+  .btn-sm{padding:8px 14px;font-size:13px;border-radius:10px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:14px;padding:16px}
+  .hero-stat b{font-size:26px;display:block;line-height:1}
+  .hero-stat span{font-size:12px;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  /* STATS */
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
+  .stat-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border)}
+  .stat-card .label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .stat-card .value{font-size:32px;font-weight:900;letter-spacing:-.03em;margin:4px 0}
+  .stat-card .sub{font-size:13px;color:var(--muted)}
+  .stat-card .icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px}
+  /* SECTION */
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px;gap:12px;flex-wrap:wrap}
+  .section-head h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .section-head p{font-size:13px;color:var(--muted)}
+  /* SUBJECT GRID */
+  .subject-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .subject-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+  .subject-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2);border-color:#c7d2fe}
+  .subject-card .s-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+  .subject-card h4{font-size:15px;font-weight:800;line-height:1.25}
+  .subject-card p{font-size:12px;color:var(--muted);margin:4px 0 10px}
+  .progress{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+  .progress > div{height:100%;border-radius:999px}
+  .subject-card .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+  /* YEAR PILLS */
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{padding:9px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--border);font-weight:700;font-size:14px;cursor:pointer;transition:.15s}
+  .pill:hover{border-color:var(--primary);color:var(--primary)}
+  .pill.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .pill.active-indigo{background:var(--primary);color:#fff;border-color:var(--primary)}
+  /* YEAR CARDS */
+  .year-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .year-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+  .year-card:hover{transform:translateY(-2px);box-shadow:var(--shadow2)}
+  .year-card .y{font-size:28px;font-weight:900;letter-spacing:-.03em}
+  .year-card .tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  /* FILTER BAR */
+  .filter-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:var(--shadow)}
+  .filter-bar select,.filter-bar input{padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;background:#fff;outline:none}
+  .filter-bar select:focus,.filter-bar input:focus{border-color:var(--primary)}
+  .filter-bar input{flex:1;min-width:180px}
+  /* QUESTION LIST */
+  .q-list{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .q-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .badge{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em}
+  .badge-year{background:#eef2ff;color:#4338ca}
+  .badge-subject{background:#fef3c7;color:#92400e}
+  .badge-marks{background:#dcfce7;color:#166534}
+  .badge-type{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+  .badge-diff{background:#fff7ed;color:#9a3412}
+  .q-text{font-size:16px;font-weight:600;line-height:1.6;color:var(--dark)}
+  .q-text code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+  .options{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .option{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;cursor:pointer;transition:.12s;background:#fff}
+  .option:hover{border-color:#c7d2fe;background:#f8fafc}
+  .option.selected{border-color:var(--primary);background:#eef2ff}
+  .option.correct{border-color:var(--green);background:#f0fdf4}
+  .option.wrong{border-color:var(--red);background:#fef2f2}
+  .option .opt-label{width:28px;height:28px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+  .option.selected .opt-label{background:var(--primary);color:#fff}
+  .option.correct .opt-label{background:var(--green);color:#fff}
+  .option.wrong .opt-label{background:var(--red);color:#fff}
+  .solution{margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px;font-size:14px}
+  .solution b{color:#166534}
+  .q-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  /* TEST INTERFACE */
+  .test-wrap{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+  .test-main{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .test-head{background:var(--dark);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .test-head .timer{background:#1e293b;border:1px solid #334155;padding:8px 14px;border-radius:10px;font-weight:800;font-variant-numeric:tabular-nums;color:#fbbf24}
+  .test-head .timer.danger{color:#fca5a5;border-color:#7f1d1d;background:#450a0a}
+  .test-body{padding:22px}
+  .palette{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;position:sticky;top:84px}
+  .palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+  .pal-btn{height:40px;border-radius:10px;font-weight:800;font-size:14px;border:1.5px solid var(--border);background:#f8fafc;color:#475569;transition:.12s}
+  .pal-btn:hover{transform:scale(1.05)}
+  .pal-btn.current{outline:3px solid var(--dark);outline-offset:2px}
+  .pal-btn.answered{background:var(--green);color:#fff;border-color:var(--green)}
+  .pal-btn.marked{background:var(--purple);color:#fff;border-color:var(--purple)}
+  .pal-btn.answered-marked{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .legend{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);margin-top:12px}
+  .legend span{display:flex;align-items:center;gap:8px}
+  .dot{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .test-footer{padding:14px 18px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;background:#f8fafc}
+  .nat-input{width:100%;max-width:280px;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:16px;font-weight:700;outline:none}
+  .nat-input:focus{border-color:var(--primary)}
+  img.fig{display:block;max-width:min(100%,460px);height:auto;margin:12px 0;border:1px solid var(--border);border-radius:10px;background:#fff}
+  .figfail{display:inline-block;background:#f1f5f9;color:var(--muted);font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;margin:8px 0}
+  pre.code{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;overflow:auto;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.55;margin:10px 0}
+  .q-text .code, .solution .code{white-space:pre-wrap}
+  .pager{display:flex;align-items:center;gap:10px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+  .pager b{font-size:13px;color:var(--muted)}
+  .paper-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .paper-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:.14s;position:relative}
+  .paper-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.08)}
+  .paper-card .py{font-size:20px;font-weight:900;color:var(--dark)}
+  .paper-card .pm{font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+  .paper-card .pt{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .mini{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#f1f5f9;color:#475569}
+  .tag-verified{background:#dcfce7;color:#166534}
+  .tag-mock{background:#fef3c7;color:#92400e}
+  .pill.small{padding:6px 10px;font-size:12px}
+  .splitbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  /* RESULT */
+  .result-hero{background:linear-gradient(135deg,var(--dark),#312e81);color:#fff;border-radius:20px;padding:28px;box-shadow:var(--shadow2)}
+  .score-big{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+  .bar-row .name{width:180px;font-weight:600;flex-shrink:0}
+  .bar-row .track{flex:1;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+  .bar-row .fill{height:100%;border-radius:999px}
+  /* MOCK CARDS */
+  .mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .mock-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .mock-card.featured{border:2px solid var(--accent);background:linear-gradient(180deg,#fffbeb,#fff)}
+  .mock-card h4{font-size:18px;font-weight:900}
+  .mock-card ul{list-style:none;margin:14px 0;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+  .mock-card ul li::before{content:"✓ ";color:var(--green);font-weight:900}
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-overlay.open{display:flex}
+  .modal{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:28px;box-shadow:var(--shadow2);max-height:90vh;overflow:auto}
+  .modal h3{font-size:22px;font-weight:900}
+  .instructions{background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:14px;font-size:13px;margin:14px 0}
+  .instructions li{margin-left:18px;margin-top:4px}
+  /* TOAST */
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:var(--shadow2)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* EMPTY */
+  .empty{background:#fff;border:1.5px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;color:var(--muted)}
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    .subject-grid{grid-template-columns:repeat(3,1fr)}
+    .year-grid{grid-template-columns:repeat(2,1fr)}
+    .mock-grid{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .test-wrap{grid-template-columns:1fr}
+    .palette{position:static}
+    .hero-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .subject-grid{grid-template-columns:repeat(2,1fr)}
+    .nav button{padding:7px 10px;font-size:13px}
+    .countdown{display:none}
+    .hero h2{font-size:26px}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .bar-row .name{width:120px}
+  }
+  .hidden{display:none!important}
+  .mt{margin-top:16px}.mb{margin-bottom:16px}
+  .flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .text-muted{color:var(--muted);font-size:14px}
+  .divider{height:1px;background:var(--border);margin:16px 0}
+  .bank-badge{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;white-space:nowrap;cursor:help;border:1px solid transparent}
+  .bank-badge.ok{background:rgba(34,197,94,.15);color:#86efac;border-color:rgba(34,197,94,.35)}
+  .bank-badge.warn{background:#fef2f2;color:#b91c1c;border-color:#fecaca;animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.55}}
+  .credit{margin:34px auto 0;max-width:1180px;padding:18px 22px 26px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:600}
+  .credit a{color:var(--primary);text-decoration:none;font-weight:800}
+  .credit a:hover{text-decoration:underline}
+  .credit .cmark{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--dark);color:#fff;font-size:11px;font-weight:900;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-badge">G</div>
+      <div>
+        <h1>GATE PYQ Practice</h1>
+        <p>CS • 1987–2026 • Official papers</p>
+      </div>
+    </div>
+    <nav class="nav" id="mainNav">
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="yearwise">Yearwise</button>
+      <button data-view="subjectwise">Subjectwise</button>
+      <button data-view="mock">Mock Test</button>
+      <button data-view="browse">Browse Qs</button>
+    </nav>
+    <div class="header-right">
+      <div class="countdown">⏳ GATE 2027 in <span id="countdownDays">—</span> days</div>
+      <div class="bank-badge" id="bankBadge" title="Loading question bank…">● loading bank…</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- DASHBOARD VIEW -->
+  <div id="view-dashboard">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div style="display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#fbbf24">● GATE CS • 65 Questions • 100 Marks • 3 Hours</div>
+          <h2>Practice <em>Real GATE PYQs</em><br>Yearwise & Subjectwise</h2>
+          <p id="heroLine">Previous year questions from the official GATE Computer Science papers — real question papers, official IIT answer keys, subject &amp; topic tags and step solutions.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showView('mock')">▶ Start Random Mock</button>
+            <button class="btn btn-white" onclick="showView('yearwise')">📅 Yearwise Practice</button>
+            <button class="btn btn-white" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)" onclick="showView('subjectwise')">📚 Subjectwise</button>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#94a3b8;font-weight:600">
+            <span id="heroPapers">✓ MCQ • MSQ • NAT</span><span>✓ −0.33 / −0.66 Negative Marking</span><span>✓ Official Answer Keys</span><span>✓ Progress Tracking</span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b id="hsTotal">…</b><span>Total PYQs</span></div>
+          <div class="hero-stat"><b id="hsAttempted">0</b><span>Attempted</span></div>
+          <div class="hero-stat"><b id="hsAccuracy">—</b><span>Accuracy</span></div>
+          <div class="hero-stat"><b id="hsMocks">0</b><span>Mocks Taken</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="icon" style="background:#eef2ff">📝</div><div class="label">Total Questions</div><div class="value" id="stTotal">…</div><div class="sub" id="stTotalSub">Official GATE CS papers</div></div>
+      <div class="stat-card"><div class="icon" style="background:#dcfce7">✅</div><div class="label">Correct</div><div class="value" id="stCorrect" style="color:#16a34a">0</div><div class="sub" id="stCorrectSub">Start practicing to track</div></div>
+      <div class="stat-card"><div class="icon" style="background:#fef3c7">🎯</div><div class="label">Accuracy</div><div class="value" id="stAccuracy">—</div><div class="sub">Based on your attempts</div></div>
+      <div class="stat-card"><div class="icon" style="background:#fce7f3">🏆</div><div class="label">Best Mock Score</div><div class="value" id="stBest">—</div><div class="sub" id="stBestSub">No mock attempted yet</div></div>
+    </div>
+
+    <div class="section-head">
+      <div><h3>📚 Practice by Subject</h3><p>GATE CS syllabus subjects • Click any subject for topicwise PYQs</p></div>
+      <button class="btn btn-outline btn-sm" onclick="showView('subjectwise')">View all →</button>
+    </div>
+    <div class="subject-grid" id="dashSubjects"></div>
+
+    <div class="section-head">
+      <div><h3>📅 Practice by Year</h3><p>Yearwise PYQs — pick a year and attempt its full paper</p></div>
+      <button class="btn btn-outline btn-sm" onclick="showView('yearwise')">All years →</button>
+    </div>
+    <div class="year-grid" id="dashYears"></div>
+
+    <div class="section-head">
+      <div><h3>⚡ Quick Actions</h3><p>Jump straight into practice</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+      <div class="q-card" style="cursor:pointer" onclick="startRandomPractice(10)">
+        <div style="font-size:28px">🎲</div><h4 style="font-weight:800;margin:8px 0 4px">Random Practice — 10 Qs</h4><p class="text-muted">Mixed subjects, untimed. Best for daily revision.</p><div class="mt"><span class="btn btn-indigo btn-sm">Start →</span></div>
+      </div>
+      <div class="q-card" style="cursor:pointer" onclick="startRandomPractice(20)">
+        <div style="font-size:28px">🔥</div><h4 style="font-weight:800;margin:8px 0 4px">Random Practice — 20 Qs</h4><p class="text-muted">Mixed difficulty. 40 minutes suggested.</p><div class="mt"><span class="btn btn-indigo btn-sm">Start →</span></div>
+      </div>
+      <div class="q-card" style="cursor:pointer" onclick="showView('mock')">
+        <div style="font-size:28px">⏱️</div><h4 style="font-weight:800;margin:8px 0 4px">Full Mock Test</h4><p class="text-muted">65 Qs • 100 Marks • 180 mins • Real GATE pattern</p><div class="mt"><span class="btn btn-primary btn-sm">Start Mock →</span></div>
+      </div>
+      <div class="q-card" style="cursor:pointer" onclick="showView('browse')">
+        <div style="font-size:28px">🔍</div><h4 style="font-weight:800;margin:8px 0 4px">Browse & Learn</h4><p class="text-muted">See questions with solutions before attempting.</p><div class="mt"><span class="btn btn-dark btn-sm">Browse →</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEARWISE VIEW -->
+  <div id="view-yearwise" class="hidden">
+    <div class="section-head" style="margin-top:0">
+      <div><h3>📅 Yearwise PYQs</h3><p>Every official GATE CS paper, 1987 → 2026. Attempt the full paper or filter it.</p></div>
+    </div>
+    <div class="pills" id="yearPills"></div>
+    <div class="pills hidden" id="setPills" style="margin-top:8px"></div>
+    <div class="filter-bar mt">
+      <input type="text" id="yearSearch" placeholder="🔍 Search in this year... (e.g. deadlock, cache, DFA)">
+      <select id="yearTypeFilter"><option value="">All Types</option><option>MCQ</option><option>MSQ</option><option>NAT</option></select>
+      <select id="yearSubjectFilter"><option value="">All Subjects</option></select>
+      <button class="btn btn-primary btn-sm" onclick="startYearPaper()">▶ Attempt Full Paper</button>
+      <button class="btn btn-outline btn-sm" onclick="renderYearwise()">Clear</button>
+    </div>
+    <div id="yearInfo" class="mt"></div>
+    <div class="q-list" id="yearQuestions"></div>
+  </div>
+
+  <!-- SUBJECTWISE VIEW -->
+  <div id="view-subjectwise" class="hidden">
+    <div class="section-head" style="margin-top:0">
+      <div><h3>📚 Subjectwise PYQs</h3><p>Master each subject topic-by-topic with PYQs</p></div>
+    </div>
+    <div class="subject-grid" id="allSubjects"></div>
+    <div id="subjectDetail" class="mt"></div>
+  </div>
+
+  <!-- MOCK VIEW -->
+  <div id="view-mock" class="hidden">
+    <div class="section-head" style="margin-top:0">
+      <div><h3>⏱️ Mock Tests</h3><p>Take a real past paper, or a random mix built to the exact GATE question &amp; marks distribution.</p></div>
+    </div>
+    <div class="mock-grid">
+      <div class="mock-card">
+        <div style="font-size:32px">⚡</div><h4>Sprint Mock</h4><p class="text-muted">Quick test for daily practice</p>
+        <ul><li>15 Questions</li><li>25 Marks</li><li>30 Minutes</li><li>Mixed Subjects</li></ul>
+        <button class="btn btn-dark" style="width:100%;justify-content:center" onclick="openMockModal('sprint')">Start Sprint →</button>
+      </div>
+      <div class="mock-card featured">
+        <div style="position:absolute;top:14px;right:14px;background:var(--accent);color:#0f172a;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900">RECOMMENDED</div>
+        <div style="font-size:32px">🎯</div><h4>Full GATE Mock</h4><p class="text-muted">Exact GATE pattern</p>
+        <ul><li>65 Questions (GATE blueprint mix)</li><li>100 Marks • 180 Minutes</li><li>10 GA + 55 Technical</li><li>Negative marking as per GATE</li></ul>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openMockModal('full')">Start Full Mock →</button>
+      </div>
+      <div class="mock-card">
+        <div style="font-size:32px">📈</div><h4>Subject Mock</h4><p class="text-muted">Focus on one subject</p>
+        <ul><li>20 Questions</li><li>30 Marks</li><li>45 Minutes</li><li>Pick your subject</li></ul>
+        <button class="btn btn-dark" style="width:100%;justify-content:center" onclick="openMockModal('subject')">Start Subject Mock →</button>
+      </div>
+    </div>
+
+    <div class="section-head"><div><h3>📚 Attempt a Real Past Paper</h3><p>Full official papers in original order (GA Q1–Q10, Technical Q11–Q65)</p></div><span class="text-muted" id="paperCount"></span></div>
+    <div class="paper-grid" id="paperGrid"></div>
+
+    <div class="section-head"><div><h3>📋 GATE Marking Scheme</h3><p>As per official GATE instructions</p></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+      <div class="q-card"><h4 style="font-weight:800">MCQ — 1 Mark</h4><p class="text-muted mt">Correct: +1 &nbsp;•&nbsp; Wrong: −0.33 &nbsp;•&nbsp; Unattempted: 0</p></div>
+      <div class="q-card"><h4 style="font-weight:800">MCQ — 2 Marks</h4><p class="text-muted mt">Correct: +2 &nbsp;•&nbsp; Wrong: −0.66 &nbsp;•&nbsp; Unattempted: 0</p></div>
+      <div class="q-card"><h4 style="font-weight:800">MSQ — 1 / 2 Marks</h4><p class="text-muted mt">Correct: Full marks &nbsp;•&nbsp; Wrong: 0 (no negative) &nbsp;•&nbsp; Partial: No partial in GATE</p></div>
+      <div class="q-card"><h4 style="font-weight:800">NAT — 1 / 2 Marks</h4><p class="text-muted mt">Correct (within range): Full marks &nbsp;•&nbsp; Wrong: 0 &nbsp;•&nbsp; No negative</p></div>
+    </div>
+
+    <div class="section-head"><div><h3>🕘 Previous Mock Attempts</h3><p>Your saved results (stored in this browser)</p></div><button class="btn btn-outline btn-sm" onclick="clearHistory()">Clear History</button></div>
+    <div id="mockHistory"></div>
+  </div>
+
+  <!-- BROWSE VIEW -->
+  <div id="view-browse" class="hidden">
+    <div class="section-head" style="margin-top:0">
+      <div><h3>🔍 Browse All PYQs</h3><p>View questions with solutions. Filter by year, subject, type & difficulty.</p></div>
+    </div>
+    <div class="filter-bar">
+      <input type="text" id="browseSearch" placeholder="🔍 Search questions...">
+      <select id="browseYear"><option value="">All Years</option></select>
+      <select id="browseSubject"><option value="">All Subjects</option></select>
+      <select id="browseType"><option value="">All Types</option><option>MCQ</option><option>MSQ</option><option>NAT</option></select>
+      <select id="browseDiff"><option value="">All Difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+      <select id="browseMarks"><option value="">All Marks</option><option value="1">1 Mark</option><option value="2">2 Marks</option></select>
+      <select id="browseSolved"><option value="">Solutions: Any</option><option value="yes">With solution</option><option value="no">Without solution</option></select>
+      <button class="btn btn-indigo btn-sm" onclick="renderBrowse()">Apply</button>
+      <button class="btn btn-outline btn-sm" onclick="resetBrowse()">Reset</button>
+    </div>
+    <div class="flex mt" style="justify-content:space-between">
+      <span class="text-muted" id="browseCount"></span>
+      <button class="btn btn-primary btn-sm" onclick="startFilteredPractice()">▶ Practice These Questions</button>
+    </div>
+    <div class="q-list" id="browseList"></div>
+    <div class="pager" id="browsePager"></div>
+  </div>
+
+  <!-- TEST VIEW -->
+  <div id="view-test" class="hidden">
+    <div class="test-wrap">
+      <div class="test-main">
+        <div class="test-head">
+          <div>
+            <div style="font-weight:900;font-size:16px" id="testTitle">Practice Test</div>
+            <div style="font-size:12px;color:#94a3b8" id="testSubtitle">—</div>
+          </div>
+          <div class="flex">
+            <div style="font-size:13px;color:#cbd5e1" id="testProgressText">Q 1 / 10</div>
+            <div class="timer" id="timerDisplay">00:00</div>
+          </div>
+        </div>
+        <div class="test-body" id="testBody"></div>
+        <div class="test-footer">
+          <button class="btn btn-outline btn-sm" onclick="clearCurrentAnswer()">Clear Response</button>
+          <button class="btn btn-outline btn-sm" style="border-color:#c084fc;color:#7e22ce" onclick="toggleMark()">🔖 Mark for Review</button>
+          <div style="flex:1"></div>
+          <button class="btn btn-dark btn-sm" onclick="prevQuestion()">← Previous</button>
+          <button class="btn btn-indigo btn-sm" onclick="nextQuestion()">Save & Next →</button>
+          <button class="btn btn-primary btn-sm" onclick="confirmSubmit()">Submit Test</button>
+        </div>
+      </div>
+      <div class="palette">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h4 style="font-weight:900">Question Palette</h4>
+          <span style="font-size:12px;background:#f1f5f9;padding:4px 8px;border-radius:999px;font-weight:700" id="paletteCount">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="legend">
+          <span><span class="dot" style="background:#f1f5f9;border:1px solid #cbd5e1"></span> Not Visited</span>
+          <span><span class="dot" style="background:#94a3b8"></span> Visited (Not Answered)</span>
+          <span><span class="dot" style="background:var(--green)"></span> Answered</span>
+          <span><span class="dot" style="background:var(--purple)"></span> Marked for Review</span>
+          <span><span class="dot" style="background:var(--orange)"></span> Answered & Marked</span>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:13px" id="paletteSummary"></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px" onclick="confirmSubmit()">Submit Test</button>
+        <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:8px" onclick="exitTest()">Exit Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT VIEW -->
+  <div id="view-result" class="hidden">
+    <div id="resultContent"></div>
+  </div>
+
+</div>
+
+<!-- MOCK MODAL -->
+<div class="modal-overlay" id="mockModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <h3 id="modalTitle">Start Mock Test</h3>
+      <button onclick="closeMockModal()" style="background:#f1f5f9;width:32px;height:32px;border-radius:50%;font-weight:900">✕</button>
+    </div>
+    <p class="text-muted mt" id="modalDesc">—</p>
+    <div class="instructions">
+      <b>Instructions (GATE pattern):</b>
+      <ul>
+        <li>MCQ 1-mark: −0.33 for wrong answer</li>
+        <li>MCQ 2-mark: −0.66 for wrong answer</li>
+        <li>MSQ & NAT: No negative marking</li>
+        <li>Use palette to navigate. Mark for review if unsure.</li>
+        <li>Timer is strict — auto-submits at 0.</li>
+      </ul>
+    </div>
+    <div id="modalSubjectWrap" class="hidden mb">
+      <label style="font-weight:700;font-size:14px">Select Subject</label>
+      <select id="modalSubject" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:10px;margin-top:6px"></select>
+    </div>
+    <div class="flex" style="justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-outline" onclick="closeMockModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmMockStart()">▶ Start Test</button>
+    </div>
+  </div>
+</div>
+
+<footer class="credit" id="creditFooter">
+  <span class="cmark">AY</span>
+  <span>Built by <a href="https://github.com/AshutoshYadav-75" target="_blank" rel="noopener">Ashutosh Yadav</a> &nbsp;&middot;&nbsp; <a href="https://github.com/AshutoshYadav-75" target="_blank" rel="noopener">AshutoshYadav-75</a></span>
+  <span style="margin-left:auto" id="creditMeta">Official GATE CS papers 1987&ndash;2026 &middot; unofficial student project &middot; <a href="LICENSE" target="_blank" rel="noopener">licence &amp; credits</a></span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ FALLBACK SAMPLE BANK (used only if data/pyq.json is unavailable) ============
+const SUBJECTS = {
+  GA:{name:"General Aptitude",icon:"🗣️",color:"#fef3c7",desc:"Verbal, Quantitative & Analytical"},
+  MA:{name:"Engineering Mathematics",icon:"∑",color:"#e0e7ff",desc:"Linear Algebra, Calculus, Probability, Discrete"},
+  DL:{name:"Digital Logic",icon:"🔌",color:"#dcfce7",desc:"Boolean Algebra, Combinational & Sequential Circuits"},
+  COA:{name:"Computer Organization",icon:"💻",color:"#fce7f3",desc:"Machine Instructions, Pipelining, Memory"},
+  PDS:{name:"Programming & Data Structures",icon:"{ }",color:"#e0f2fe",desc:"C, Arrays, Lists, Stacks, Trees, Hashing"},
+  ALGO:{name:"Algorithms",icon:"⚡",color:"#fef9c3",desc:"Complexity, Greedy, DP, Graph Algorithms"},
+  TOC:{name:"Theory of Computation",icon:"🤖",color:"#ede9fe",desc:"Automata, CFG, Decidability, Reductions"},
+  CD:{name:"Compiler Design",icon:"🛠️",color:"#fee2e2",desc:"Parsing, SDT, Intermediate & Machine Code"},
+  OS:{name:"Operating Systems",icon:"🖥️",color:"#ffedd5",desc:"Processes, Scheduling, Deadlock, Memory, FS"},
+  DBMS:{name:"Databases",icon:"🗄️",color:"#ccfbf1",desc:"ER, Relational Model, SQL, Normalization, Txns"},
+  CN:{name:"Computer Networks",icon:"🌐",color:"#dbeafe",desc:"OSI/TCP-IP, Routing, Congestion, Application Layer"},
+  SE:{name:"Software Engineering",icon:"🧩",color:"#f5f3ff",desc:"Processes, Requirements, Design, Testing"},
+};
+
+const DEMO_QB = [
+ // GA
+ {id:1,year:2025,subject:"GA",marks:1,type:"MCQ",difficulty:"Easy",q:"Choose the word closest in meaning to: <b>ABUNDANT</b>",options:["Scarce","Plentiful","Rare","Limited"],answer:[1],exp:"Abundant means existing in large quantities; plentiful. Synonym."},
+ {id:2,year:2024,subject:"GA",marks:2,type:"MCQ",difficulty:"Medium",q:"A train 240 m long crosses a pole in 12 seconds. What is the speed of the train in km/h?",options:["60 km/h","72 km/h","80 km/h","90 km/h"],answer:[1],exp:"Speed = 240/12 = 20 m/s = 20 × 18/5 = 72 km/h."},
+ {id:3,year:2023,subject:"GA",marks:1,type:"MCQ",difficulty:"Easy",q:"If all cats are animals and all animals are living beings, then which follows? All cats are living beings.",options:["True","False","Cannot say","None of these"],answer:[0],exp:"Syllogism: Cats ⊂ Animals ⊂ Living beings, so Cats ⊂ Living beings. True."},
+ {id:4,year:2022,subject:"GA",marks:2,type:"MCQ",difficulty:"Medium",q:"The average of 5 consecutive numbers is 27. What is the largest number?",options:["25","27","29","31"],answer:[2],exp:"For consecutive numbers, average = middle number = 27. Largest = 27+2 = 29."},
+ {id:5,year:2021,subject:"GA",marks:1,type:"MCQ",difficulty:"Easy",q:"Find the odd one out: Apple, Mango, Banana, Potato",options:["Apple","Mango","Banana","Potato"],answer:[3],exp:"Potato is a vegetable (underground), others are fruits."},
+ {id:6,year:2020,subject:"GA",marks:2,type:"MCQ",difficulty:"Medium",q:"A man walks 5 km North, then 12 km East. How far is he from the starting point?",options:["13 km","17 km","12 km","15 km"],answer:[0],exp:"By Pythagoras: √(5²+12²)=√169=13 km."},
+ {id:7,year:2019,subject:"GA",marks:1,type:"MCQ",difficulty:"Easy",q:"Synonym of 'TRANSPARENT':",options:["Opaque","Clear","Coloured","Dark"],answer:[1],exp:"Transparent means allowing light through; clear."},
+ {id:8,year:2018,subject:"GA",marks:2,type:"NAT",difficulty:"Medium",q:"If 3 workers can complete a work in 10 days, how many days will 5 workers take for the same work? (Assume equal efficiency)",options:[],answer:[6],exp:"Total work = 3×10=30 worker-days. Days = 30/5 = 6 days."},
+ // MA
+ {id:9,year:2025,subject:"MA",marks:2,type:"MCQ",difficulty:"Medium",q:"The eigenvalues of matrix A = [[2,1],[0,3]] are:",options:["1 and 4","2 and 3","0 and 5","-1 and 6"],answer:[1],exp:"Upper triangular matrix: eigenvalues are diagonal entries 2 and 3."},
+ {id:10,year:2024,subject:"MA",marks:1,type:"MCQ",difficulty:"Easy",q:"lim (x→0) sin x / x equals:",options:["0","1","∞","Does not exist"],answer:[1],exp:"Standard limit: lim(x→0) sinx/x = 1."},
+ {id:11,year:2023,subject:"MA",marks:2,type:"NAT",difficulty:"Medium",q:"A die is rolled twice. What is the probability of getting sum 7? (Answer as decimal, e.g. 0.1667)",options:[],answer:[0.1667],exp:"Favourable: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1)=6. Total 36. 6/36=0.1667."},
+ {id:12,year:2022,subject:"MA",marks:1,type:"MCQ",difficulty:"Medium",q:"If A is a 3×3 matrix with det(A)=5, then det(2A) equals:",options:["10","40","15","25"],answer:[1],exp:"det(kA)=kⁿ det(A)=2³×5=40."},
+ {id:13,year:2021,subject:"MA",marks:2,type:"MCQ",difficulty:"Hard",q:"The rank of matrix [[1,2,3],[2,4,6],[1,1,1]] is:",options:["1","2","3","0"],answer:[1],exp:"Row2=2×Row1, so only 2 independent rows. Rank=2."},
+ {id:14,year:2020,subject:"MA",marks:1,type:"MCQ",difficulty:"Easy",q:"∫₀¹ x dx equals:",options:["0","0.5","1","2"],answer:[1],exp:"[x²/2]₀¹ = 1/2 = 0.5."},
+ {id:15,year:2019,subject:"MA",marks:2,type:"MSQ",difficulty:"Medium",q:"Which of the following are true for a symmetric matrix A? (det, trace properties)",options:["A = Aᵀ","Eigenvalues are real","A² is symmetric","det(A)=det(Aᵀ)"],answer:[0,1,2,3],exp:"All properties hold for symmetric matrices."},
+ {id:16,year:2018,subject:"MA",marks:1,type:"NAT",difficulty:"Medium",q:"Number of ways to arrange 5 distinct books on a shelf?",options:[],answer:[120],exp:"5! = 120."},
+ // DL
+ {id:17,year:2025,subject:"DL",marks:1,type:"MCQ",difficulty:"Easy",q:"Binary equivalent of decimal 45 is:",options:["101101","101011","110101","100101"],answer:[0],exp:"45 = 32+8+4+1 = 101101₂."},
+ {id:18,year:2024,subject:"DL",marks:2,type:"MCQ",difficulty:"Medium",q:"The output of a full adder with A=1, B=1, Cin=1 is (Sum, Cout):",options:["(0,1)","(1,1)","(0,0)","(1,0)"],answer:[1],exp:"1+1+1=3 → binary 11. Sum=1, Cout=1."},
+ {id:19,year:2023,subject:"DL",marks:1,type:"MCQ",difficulty:"Medium",q:"Which flip-flop is used as a divide-by-2 counter?",options:["SR","JK","D","T"],answer:[3],exp:"T flip-flop with T=1 toggles each clock → frequency halves."},
+ {id:20,year:2022,subject:"DL",marks:2,type:"MSQ",difficulty:"Hard",q:"Which gates are universal gates?",options:["AND","OR","NAND","NOR"],answer:[2,3],exp:"NAND and NOR are universal — any logic can be built from them alone."},
+ {id:21,year:2021,subject:"DL",marks:1,type:"MCQ",difficulty:"Easy",q:"1's complement of 1010 is:",options:["0101","1010","1101","0010"],answer:[0],exp:"Invert all bits: 1010 → 0101."},
+ {id:22,year:2020,subject:"DL",marks:2,type:"MCQ",difficulty:"Medium",q:"A 4-bit ripple counter using JK flip-flops has modulus:",options:["8","16","4","32"],answer:[1],exp:"n flip-flops → modulus 2ⁿ = 2⁴ = 16."},
+ {id:23,year:2019,subject:"DL",marks:1,type:"NAT",difficulty:"Medium",q:"Hex value of binary 11010110 is? (Enter as decimal value of hex, e.g. D6 = 214)",options:[],answer:[214],exp:"1101= D, 0110=6 → D6 hex = 13×16+6=214."},
+ {id:24,year:2018,subject:"DL",marks:2,type:"MCQ",difficulty:"Medium",q:"The Boolean expression A·B + A'·B' represents:",options:["XOR","XNOR","AND","OR"],answer:[1],exp:"A·B + A'B' = XNOR (equality)."},
+ // COA
+ {id:25,year:2025,subject:"COA",marks:1,type:"MCQ",difficulty:"Easy",q:"In direct mapping cache, the cache index is determined by:",options:["Tag bits","Block address bits","Offset bits","All bits"],answer:[1],exp:"Direct mapping: index = block address bits (middle bits)."},
+ {id:26,year:2024,subject:"COA",marks:2,type:"MCQ",difficulty:"Medium",q:"A 32-bit address, 4KB cache, 64B block, direct mapped. Number of sets?",options:["32","64","128","256"],answer:[1],exp:"Sets = Cache size / Block size = 4096/64 = 64."},
+ {id:27,year:2023,subject:"COA",marks:1,type:"MCQ",difficulty:"Easy",q:"Which addressing mode is used for accessing array elements efficiently?",options:["Immediate","Indexed","Indirect","Register"],answer:[1],exp:"Indexed addressing: EA = Base + Index, ideal for arrays."},
+ {id:28,year:2022,subject:"COA",marks:2,type:"NAT",difficulty:"Medium",q:"A pipeline has 5 stages, each 10 ns. Time to process 100 instructions (in ns)?",options:[],answer:[1040],exp:"Time = (k + n -1)×t = (5+100-1)×10 = 1040 ns."},
+ {id:29,year:2021,subject:"COA",marks:1,type:"MCQ",difficulty:"Medium",q:"2's complement of 5 in 4-bit signed representation is:",options:["0101","1011","1101","0010"],answer:[1],exp:"5=0101, invert=1010, +1=1011."},
+ {id:30,year:2020,subject:"COA",marks:2,type:"MSQ",difficulty:"Hard",q:"Which are advantages of pipelining?",options:["Increased throughput","Reduced latency for single instruction","Better resource utilization","Higher clock rate possible"],answer:[0,2,3],exp:"Pipelining improves throughput & utilization, but single-instruction latency may increase due to stages."},
+ {id:31,year:2019,subject:"COA",marks:1,type:"MCQ",difficulty:"Easy",q:"The instruction cycle consists of:",options:["Fetch, Decode, Execute","Compile, Link, Load","Read, Write, Execute","Fetch, Execute only"],answer:[0],exp:"Basic cycle: Fetch → Decode → Execute."},
+ {id:32,year:2018,subject:"COA",marks:2,type:"MCQ",difficulty:"Medium",q:"In a 4-level memory hierarchy, L1 hit time 1ns, L2 10ns, miss rate 5%. Average access time (approx, if L2 hit after L1 miss) is:",options:["1.45 ns","1.5 ns","10 ns","5 ns"],answer:[0],exp:"AMAT = 1 + 0.05×10 = 1.5 ns approx (1.45 with more precise calc). Closest is 1.45–1.5."},
+ // PDS
+ {id:33,year:2025,subject:"PDS",marks:1,type:"MCQ",difficulty:"Easy",q:"In C, what is the output of: int a[5]={1,2,3,4,5}; printf(\"%d\", *(a+2));",options:["2","3","4","Address of a[2]"],answer:[1],exp:"*(a+2) = a[2] = 3."},
+ {id:34,year:2024,subject:"PDS",marks:2,type:"MCQ",difficulty:"Medium",q:"A stack is used to evaluate postfix expression. For input 2 3 + 4 *, the result is:",options:["14","20","24","10"],answer:[1],exp:"2+3=5, 5×4=20."},
+ {id:35,year:2023,subject:"PDS",marks:1,type:"MCQ",difficulty:"Medium",q:"Time complexity of inserting at head of singly linked list is:",options:["O(1)","O(n)","O(log n)","O(n²)"],answer:[0],exp:"Head insertion only updates head pointer: O(1)."},
+ {id:36,year:2022,subject:"PDS",marks:2,type:"NAT",difficulty:"Medium",q:"A binary tree has 15 nodes. Maximum height (edges) if it's a complete binary tree?",options:[],answer:[3],exp:"Complete tree with 15 nodes is perfect: height = log2(16)-1 = 3 edges (4 levels)."},
+ {id:37,year:2021,subject:"PDS",marks:1,type:"MCQ",difficulty:"Easy",q:"Which data structure follows LIFO?",options:["Queue","Stack","Linked List","Tree"],answer:[1],exp:"Stack: Last In First Out."},
+ {id:38,year:2020,subject:"PDS",marks:2,type:"MCQ",difficulty:"Medium",q:"What does the following C code print? int x=5; int *p=&x; *p=10; printf(\"%d\",x);",options:["5","10","Address","Error"],answer:[1],exp:"*p=10 modifies x via pointer, so x=10."},
+ {id:39,year:2019,subject:"PDS",marks:1,type:"MSQ",difficulty:"Medium",q:"Which of the following are linear data structures?",options:["Array","Stack","Tree","Queue"],answer:[0,1,3],exp:"Array, Stack, Queue are linear. Tree is non-linear."},
+ {id:40,year:2018,subject:"PDS",marks:2,type:"MCQ",difficulty:"Hard",q:"A circular queue of size 5 has front=3, rear=1 (0-indexed). Number of elements?",options:["2","3","4","5"],answer:[1],exp:"Elements = (rear - front + size) % size = (1-3+5)%5=3. Wait: if rear points to last inserted, count = (rear-front+1+size)%size = (1-3+1+5)%5=4? Standard formula gives 3-4 depending convention. In GATE convention (rear = next free), count=3."},
+ // ALGO
+ {id:41,year:2025,subject:"ALGO",marks:2,type:"MCQ",difficulty:"Medium",q:"Time complexity of QuickSort in worst case is:",options:["O(n log n)","O(n²)","O(n)","O(log n)"],answer:[1],exp:"Worst case (already sorted, bad pivot): O(n²). Average O(n log n)."},
+ {id:42,year:2024,subject:"ALGO",marks:1,type:"MCQ",difficulty:"Easy",q:"Dijkstra's algorithm works correctly only for graphs with:",options:["Negative edges","Non-negative edge weights","Cycles","Directed edges only"],answer:[1],exp:"Dijkstra requires non-negative weights; fails with negative edges."},
+ {id:43,year:2023,subject:"ALGO",marks:2,type:"NAT",difficulty:"Medium",q:"Number of comparisons in Binary Search on sorted array of 1024 elements (worst case)?",options:[],answer:[10],exp:"log2(1024)=10 comparisons."},
+ {id:44,year:2022,subject:"ALGO",marks:1,type:"MCQ",difficulty:"Medium",q:"Which algorithm is used for finding minimum spanning tree?",options:["Dijkstra","Prim's","BFS","DFS"],answer:[1],exp:"Prim's (and Kruskal's) find MST. Dijkstra finds shortest paths."},
+ {id:45,year:2021,subject:"ALGO",marks:2,type:"MCQ",difficulty:"Hard",q:"Time complexity of Merge Sort is:",options:["O(n²)","O(n log n)","O(n)","O(log n)"],answer:[1],exp:"Merge Sort: O(n log n) in all cases."},
+ {id:46,year:2020,subject:"ALGO",marks:1,type:"MSQ",difficulty:"Medium",q:"Which problems are NP-complete?",options:["Sorting","Travelling Salesman","Vertex Cover","Shortest Path"],answer:[1,2],exp:"TSP and Vertex Cover are NP-complete. Sorting & Shortest Path are P."},
+ {id:47,year:2019,subject:"ALGO",marks:2,type:"MCQ",difficulty:"Medium",q:"In BFS, the time complexity on graph with V vertices and E edges is:",options:["O(V)","O(V+E)","O(V×E)","O(E log V)"],answer:[1],exp:"BFS/DFS: O(V+E)."},
+ {id:48,year:2018,subject:"ALGO",marks:1,type:"NAT",difficulty:"Easy",q:"Factorial 5! equals?",options:[],answer:[120],exp:"5×4×3×2×1=120."},
+ // TOC
+ {id:49,year:2025,subject:"TOC",marks:1,type:"MCQ",difficulty:"Easy",q:"A DFA has 5 states. Maximum number of strings of length ≤ 3 over alphabet {0,1}?",options:["7","14","15","8"],answer:[2],exp:"Sum 2⁰+2¹+2²+2³=1+2+4+8=15."},
+ {id:50,year:2024,subject:"TOC",marks:2,type:"MCQ",difficulty:"Medium",q:"Language L = {0ⁿ1ⁿ | n≥1} is:",options:["Regular","Context-free but not regular","Context-sensitive only","Undecidable"],answer:[1],exp:"0ⁿ1ⁿ needs stack to count; CFL not regular (pumping lemma)."},
+ {id:51,year:2023,subject:"TOC",marks:1,type:"MCQ",difficulty:"Medium",q:"NFA to DFA conversion uses:",options:["Pumping lemma","Subset construction","Myhill-Nerode","Minimization"],answer:[1],exp:"Subset construction (powerset) converts NFA→DFA."},
+ {id:52,year:2022,subject:"TOC",marks:2,type:"MSQ",difficulty:"Hard",q:"Which languages are regular?",options:["{0ⁿ1ⁿ}","{0*1*}","{wwᴿ}","{0ⁿ | n even}"],answer:[1,3],exp:"0*1* and even-length 0s are regular. 0ⁿ1ⁿ and wwᴿ are CFL not regular."},
+ {id:53,year:2021,subject:"TOC",marks:1,type:"MCQ",difficulty:"Easy",q:"The set of all strings over Σ is denoted:",options:["Σ*","Σ+","Σ","P(Σ)"],answer:[0],exp:"Kleene star Σ* = all strings including empty."},
+ {id:54,year:2020,subject:"TOC",marks:2,type:"MCQ",difficulty:"Medium",q:"Halting problem for Turing machines is:",options:["Decidable","Undecidable","Regular","Context-free"],answer:[1],exp:"Halting problem is undecidable (Turing, 1936)."},
+ {id:55,year:2019,subject:"TOC",marks:1,type:"NAT",difficulty:"Medium",q:"Number of states in minimal DFA for language of strings ending with '01' over {0,1}?",options:[],answer:[3],exp:"States: start, seen 0, seen 01 (accept) = 3 states."},
+ {id:56,year:2018,subject:"TOC",marks:2,type:"MCQ",difficulty:"Medium",q:"CFG S → aSb | ab generates:",options:["{aⁿbⁿ}","{aⁿb²ⁿ}","{ab}","{a*b*} "],answer:[0],exp:"Each derivation adds one a and one b: aⁿbⁿ."},
+ // OS
+ {id:57,year:2025,subject:"OS",marks:1,type:"MCQ",difficulty:"Easy",q:"Which scheduling algorithm gives minimum average waiting time?",options:["FCFS","SJF","Round Robin","Priority"],answer:[1],exp:"Shortest Job First (SJF) minimizes average waiting time."},
+ {id:58,year:2024,subject:"OS",marks:2,type:"MCQ",difficulty:"Medium",q:"Deadlock requires all of the following EXCEPT:",options:["Mutual exclusion","Hold and wait","No preemption","Circular wait","Resource sharing"],answer:[4],exp:"Deadlock needs 4 Coffman conditions; resource sharing is not one — actually mutual exclusion, hold&wait, no preemption, circular wait are the 4. Resource sharing violates mutual exclusion."},
+ {id:59,year:2023,subject:"OS",marks:1,type:"MCQ",difficulty:"Medium",q:"In paging, page size is typically:",options:["1 KB","4 KB","8 KB","Variable"],answer:[1],exp:"Common page size 4 KB (x86)."},
+ {id:60,year:2022,subject:"OS",marks:2,type:"NAT",difficulty:"Medium",q:"3 processes with burst times 6, 8, 7 ms arrive at 0. Average waiting time for SJF (in ms)?",options:[],answer:[6],exp:"Order: 6,7,8. Waiting: 0,6,13 → avg=(0+6+13)/3=6.33. Approx 6.33; if integer expected 6."},
+ {id:61,year:2021,subject:"OS",marks:1,type:"MCQ",difficulty:"Easy",q:"Semaphore is used for:",options:["CPU scheduling","Synchronization & mutual exclusion","Memory allocation","File management"],answer:[1],exp:"Semaphores handle synchronization and mutual exclusion."},
+ {id:62,year:2020,subject:"OS",marks:2,type:"MSQ",difficulty:"Hard",q:"Which are necessary conditions for deadlock?",options:["Mutual exclusion","Hold and wait","No preemption","Circular wait"],answer:[0,1,2,3],exp:"All four Coffman conditions are necessary."},
+ {id:63,year:2019,subject:"OS",marks:1,type:"MCQ",difficulty:"Medium",q:"Thrashing occurs when:",options:["CPU is idle","Too many processes cause excessive paging","Disk is full","All processes finish"],answer:[1],exp:"Thrashing: high paging activity with low CPU utilization due to overcommitment."},
+ {id:64,year:2018,subject:"OS",marks:2,type:"MCQ",difficulty:"Medium",q:"Banker's algorithm is used for:",options:["Deadlock detection","Deadlock avoidance","Page replacement","Disk scheduling"],answer:[1],exp:"Banker's algorithm avoids deadlock by checking safe state."},
+ // DBMS
+ {id:65,year:2025,subject:"DBMS",marks:1,type:"MCQ",difficulty:"Easy",q:"Which normal form eliminates transitive dependencies?",options:["1NF","2NF","3NF","BCNF"],answer:[2],exp:"3NF removes transitive dependencies (non-key → non-key)."},
+ {id:66,year:2024,subject:"DBMS",marks:2,type:"MCQ",difficulty:"Medium",q:"In SQL, which command is used to remove a table?",options:["DELETE","DROP","REMOVE","ERASE"],answer:[1],exp:"DROP TABLE removes structure. DELETE removes rows only."},
+ {id:67,year:2023,subject:"DBMS",marks:1,type:"MCQ",difficulty:"Medium",q:"ACID property 'A' stands for:",options:["Availability","Atomicity","Accuracy","Access"],answer:[1],exp:"Atomicity: all or nothing."},
+ {id:68,year:2022,subject:"DBMS",marks:2,type:"NAT",difficulty:"Medium",q:"A relation R(A,B,C) with FDs A→B, B→C. Number of candidate keys?",options:[],answer:[1],exp:"A determines B and C, so A is candidate key. Only 1."},
+ {id:69,year:2021,subject:"DBMS",marks:1,type:"MCQ",difficulty:"Easy",q:"Primary key must be:",options:["NULL allowed","Unique and NOT NULL","Duplicate allowed","Foreign key"],answer:[1],exp:"PK: unique + not null."},
+ {id:70,year:2020,subject:"DBMS",marks:2,type:"MSQ",difficulty:"Hard",q:"Which are valid transaction states?",options:["Active","Committed","Aborted","Blocked"],answer:[0,1,2],exp:"Active, Partially committed, Committed, Failed, Aborted, Terminated. 'Blocked' is not standard."},
+ {id:71,year:2019,subject:"DBMS",marks:1,type:"MCQ",difficulty:"Medium",q:"ER diagram: weak entity is represented by:",options:["Rectangle","Double rectangle","Diamond","Double diamond"],answer:[1],exp:"Weak entity: double rectangle. Weak relationship: double diamond."},
+ {id:72,year:2018,subject:"DBMS",marks:2,type:"MCQ",difficulty:"Medium",q:"Which join returns only matching rows from both tables?",options:["LEFT JOIN","RIGHT JOIN","INNER JOIN","FULL OUTER JOIN"],answer:[2],exp:"INNER JOIN returns only matching rows."},
+ // CN
+ {id:73,year:2025,subject:"CN",marks:1,type:"MCQ",difficulty:"Easy",q:"Which layer of OSI is responsible for routing?",options:["Data Link","Network","Transport","Application"],answer:[1],exp:"Network layer (IP) handles routing."},
+ {id:74,year:2024,subject:"CN",marks:2,type:"MCQ",difficulty:"Medium",q:"TCP provides which of the following?",options:["Connectionless service","Reliable, ordered delivery","Best-effort only","Broadcast"],answer:[1],exp:"TCP: reliable, ordered, connection-oriented."},
+ {id:75,year:2023,subject:"CN",marks:1,type:"MCQ",difficulty:"Easy",q:"IP address is a:",options:["Data link address","Network layer address","Transport address","Application address"],answer:[1],exp:"IP is network layer (L3)."},
+ {id:76,year:2022,subject:"CN",marks:2,type:"NAT",difficulty:"Medium",q:"A 1 Gbps link, packet size 1000 bytes. Transmission delay (in microseconds)?",options:[],answer:[8],exp:"1000×8=8000 bits / 1e9 = 8 μs."},
+ {id:77,year:2021,subject:"CN",marks:1,type:"MCQ",difficulty:"Medium",q:"CRC is used for:",options:["Encryption","Error detection","Compression","Routing"],answer:[1],exp:"Cyclic Redundancy Check detects errors."},
+ {id:78,year:2020,subject:"CN",marks:2,type:"MSQ",difficulty:"Hard",q:"Which protocols are connectionless?",options:["TCP","UDP","IP","HTTP"],answer:[1,2],exp:"UDP and IP are connectionless. TCP is connection-oriented; HTTP runs over TCP."},
+];
+
+// ============ REAL ARCHIVE (data/pyq.json — official GATE CS papers 1987-2026) ============
+let QB = [];
+let ARCHIVE = null;
+let PAPERS = [];
+const BANK_VERSION = 'gate-cse-pyq-archive-v4';
+let BANK_MODE = 'loading';
+
+function isGA(q){ return q.section ? q.section === 'GA' : q.subject === 'GA'; }
+function trimNum(v){ return String(Math.round(Number(v) * 10000) / 10000); }
+// "MTA" = Marks To All: the question was in the paper, but the organising institute
+// cancelled it and awarded full marks to every candidate. It has no correct option,
+// so the app shows the official ruling instead of inventing an answer.
+function mtaBadge(q){ return q.mta ? '<span class="badge" style="background:#fef3c7;color:#92400e">MTA \u00b7 marks to all</span>' : ''; }
+function natText(q){
+  if(q.mta) return 'Marks to all';
+  if(q.ranges && q.ranges.length){
+    return q.ranges.map(r => (r[0] === r[1] ? trimNum(r[0]) : trimNum(r[0]) + ' – ' + trimNum(r[1]))).join('  or  ');
+  }
+  if(q.range && q.range.length === 2){
+    const a = trimNum(q.range[0]), b = trimNum(q.range[1]);
+    return a === b ? a : a + ' – ' + b;
+  }
+  return String(q.answer[0]);
+}
+function ansText(q){ if(q.mta) return 'Marks to all'; return q.type === 'NAT' ? natText(q) : q.answer.map(i => String.fromCharCode(65 + i)).join(', '); }
+function srcNote(q){
+  if(!q.src) return '';
+  const label = (q.src || '').includes('gateoverflow') ? 'GATE Overflow discussion' : 'Source';
+  if(q.mta){
+    return `<div class="solution" style="background:#fffbeb;border:1px solid #fde68a"><b>Official key:</b> Marks to all ` +
+           `<span class="text-muted">(the question was cancelled — every candidate was awarded ${q.marks} mark${q.marks===1?'':'s'})</span>` +
+           ` &nbsp;•&nbsp; <a href="${q.src}" target="_blank" rel="noopener">${label} ↗</a></div>`;
+  }
+  return `<div class="solution" style="background:#f8fafc;border:1px solid #e2e8f0"><b>Official key:</b> ${ansText(q)} &nbsp;•&nbsp; <a href="${q.src}" target="_blank" rel="noopener">${label} ↗</a></div>`;
+}
+function textKey(q){
+  return String(q.q || '').replace(/<[^>]+>/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 90);
+}
+function dedupe(list){
+  const seen = new Set(), out = [];
+  list.forEach(q => { const k = textKey(q); if(!k || seen.has(k)) return; seen.add(k); out.push(q); });
+  return out;
+}
+function paperIndex(){
+  const m = new Map();
+  QB.forEach(q => {
+    if(!q.qno) return;
+    const k = q.year + '|' + (q.set || '-');
+    if(!m.has(k)) m.set(k, { year: q.year, set: q.set || null, qs: [] });
+    m.get(k).qs.push(q);
+  });
+  PAPERS = [...m.values()].map(p => {
+    p.qs.sort((a, b) => (a.qno || 0) - (b.qno || 0));
+    p.total = p.qs.length;
+    p.marks = p.qs.reduce((a, q) => a + q.marks, 0);
+    p.ga = p.qs.filter(isGA).length;
+    p.solved = p.qs.filter(q => q.exp).length;
+    p.verified = p.qs.filter(q => q.checked).length;
+    p.label = `GATE CS ${p.year}${p.set ? ' Set ' + p.set : ''}`;
+    return p;
+  }).sort((a, b) => b.year - a.year || String(a.set || '').localeCompare(String(b.set || '')));
+}
+function yearsOf(){ return [...new Set(QB.map(q => q.year))].sort((a, b) => b - a); }
+function papersOfYear(y){ return PAPERS.filter(p => p.year == y); }
+function paperQuestions(y, set){
+  const ps = papersOfYear(y);
+  if(!ps.length) return QB.filter(q => q.year == y).sort((a, b) => (a.qno || 0) - (b.qno || 0));
+  const p = ps.find(x => String(x.set || '-') === String(set || '-')) || ps[0];
+  return p.qs;
+}
+function timeFor(n){ return Math.round(n * 180 / 65) * 60; }
+
+function loadArchiveScript(timeoutMs){
+  // Classic <script src> works from a file:// page, where fetch()/XMLHttpRequest do not.
+  // Guards against a script that never fires onload/onerror (blocked by an extension, etc).
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const finish = (fn, arg) => { if (done) return; done = true; clearTimeout(timer); fn(arg); };
+    const timer = setTimeout(() => finish(reject, new Error('data/pyq.js did not load within ' + (timeoutMs || 2500) + 'ms')), timeoutMs || 2500);
+    const s = document.createElement('script');
+    s.src = 'data/pyq.js';
+    s.onload = () => (window.PYQ_ARCHIVE && window.PYQ_ARCHIVE.questions && window.PYQ_ARCHIVE.questions.length)
+      ? finish(resolve, window.PYQ_ARCHIVE)
+      : finish(reject, new Error('data/pyq.js loaded but contained no questions'));
+    s.onerror = () => finish(reject, new Error('data/pyq.js is missing from the data folder'));
+    document.head.appendChild(s);
+  });
+}
+
+function bankBadge(state, text, detail){
+  const b = document.getElementById('bankBadge');
+  if(!b) return;
+  b.className = 'bank-badge ' + state;
+  b.title = detail || '';
+  b.innerHTML = text;
+  b.dataset.author = 'Ashutosh Yadav - github.com/AshutoshYadav-75';
+}
+
+async function loadArchive(){
+  let data = null, how = '', reason = '';
+  // 0) Single-file build: the entire archive is inside this document, so there is no
+  //    data folder to be missing. make_standalone.py sets EMBEDDED_BANK; in the normal
+  //    multi-file build that name is never defined and this branch is skipped.
+  if(window.EMBEDDED_BANK && window.EMBEDDED_BANK.questions && window.EMBEDDED_BANK.questions.length){
+    data = window.EMBEDDED_BANK; how = 'embedded in file';
+  }
+  // 1) HTTP path — cache-busted so an old copy can never be reused.  Skipped when the
+  //    document already carries the archive: the failed fetch of a data/ folder that a
+  //    single-file build deliberately does not have must NOT be allowed to discard it.
+  if(data){
+    // nothing to load; the bank is inside this file
+  } else if(location.protocol !== 'file:'){
+    try{
+      const r = await fetch('data/pyq.json?build=' + BANK_VERSION, { cache: 'no-store' });
+      if(!r.ok) throw new Error('HTTP ' + r.status + ' for data/pyq.json');
+      const fetched = await r.json();
+      if(!fetched.questions || !fetched.questions.length) throw new Error('data/pyq.json was empty');
+      data = fetched; how = 'fetch';
+    }catch(e){ reason = String(e.message || e); data = null; }
+  } else {
+    reason = 'opened as a local file (file://) — browsers block fetch() there';
+  }
+  // 2) file:// (or a failed fetch): embedded script copy of the archive still loads
+  if(!data){
+    try{
+      data = await loadArchiveScript();
+      how = how ? how + '+script' : 'embedded script';
+      reason = '';
+    }catch(e){ if(reason) reason += '; ' + String(e.message || e); else reason = String(e.message || e); data = null; }
+  }
+
+  if(data){
+    QB = data.questions; ARCHIVE = data; paperIndex(); BANK_MODE = 'real'; reason = '';
+    if(stats.bank !== BANK_VERSION){
+      stats = { attempted: {}, correct: {}, mocks: [], bank: BANK_VERSION }; saveStats();
+      toast('Archive loaded — progress reset (' + QB.length + ' real PYQs)');
+    }
+    const ys = yearsOf();
+    const fromTxt = how === 'embedded in file' ? 'this single file' : 'data/pyq.json (' + how + ')';
+    bankBadge('ok', `● ${QB.length.toLocaleString('en-IN')} real PYQs`, `Loaded from ${fromTxt} • build ${BANK_VERSION} • © 2026 Ashutosh Yadav • github.com/AshutoshYadav-75`);
+    const hl = document.getElementById('heroLine');
+    if(hl) hl.textContent = `Every question from the official GATE Computer Science papers — ${PAPERS.length} papers across ${ys.length} years (${ys[ys.length - 1]}–${ys[0]}), with the IIT answer keys, subject & topic tags, and step-by-step solutions for the modern papers.`;
+    const st = document.getElementById('stTotalSub');
+    if(st) st.textContent = `${PAPERS.length} papers • ${ys.length} years • ${ys[ys.length - 1]}–${ys[0]} • loaded via ${how}`;
+    const pc = document.getElementById('heroPapers');
+    if(pc) pc.textContent = `✓ ${QB.length} PYQs`;
+    const cm = document.getElementById('creditMeta');
+    if(cm) cm.innerHTML = `${QB.length.toLocaleString('en-IN')} PYQs • ${PAPERS.length} papers • ${ys[ys.length-1]}–${ys[0]} · parsed from official IIT papers &amp; answer keys · <a href="LICENSE" target="_blank" rel="noopener">licence &amp; credits</a> · by <a href="https://github.com/AshutoshYadav-75" target="_blank" rel="noopener">Ashutosh Yadav</a>`;
+  } else {
+    // 3) nothing available: be loud, never silently pretend to be the real archive
+    QB = DEMO_QB.slice(); paperIndex(); BANK_MODE = 'sample';
+    bankBadge('warn', `⚠ SAMPLE BANK · ${QB.length} Qs`, 'Archive not loaded: ' + reason);
+    const hl = document.getElementById('heroLine');
+    if(hl) hl.innerHTML = `⚠ <b>Showing the 78-question sample bank, not the real archive.</b> `
+      + `Could not read <code>data/pyq.json</code> / <code>data/pyq.js</code>${reason ? ' — ' + reason : ''}. `
+      + `If you double-clicked index.html, the data folder must sit next to it and contain pyq.js; `
+      + `or run <code>python serve.py</code> in this folder and open http://localhost:8000`;
+    const st = document.getElementById('stTotalSub');
+    if(st) st.textContent = '⚠ sample bank — real archive not found';
+    toast('Sample bank: archive not found (' + (reason || 'unknown') + ')', 6000);
+    console.error('Archive not loaded:', reason);
+  }
+  renderDashboard();
+}
+
+// ============ STATE ============
+let currentView='dashboard';
+let selectedYear=null;
+let selectedSet=null;
+let selectedSubject=null;
+let selectedTopic=null;
+let browseFiltered=[];
+let browsePage=0;
+const BROWSE_PAGE=25;
+let testSet=[], testIndex=0, testAnswers={}, testMarked=new Set(), testVisited=new Set();
+let timerInterval=null, timeLeft=0, testMode='practice', testTitle='';
+let pendingMockType=null;
+// localStorage can be unavailable (opaque/file origins, private-mode hardening) — never let
+// that kill the page: fall back to in-memory progress so the questions still work.
+const store = (() => {
+  try { localStorage.setItem('__probe', '1'); localStorage.removeItem('__probe'); return localStorage; }
+  catch (e) {
+    const mem = {};
+    return { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+  }
+})();
+let stats;
+try { stats = JSON.parse(store.getItem('gateStats') || 'null'); } catch (e) { stats = null; }
+if (!stats || typeof stats !== 'object' || !stats.attempted || !stats.correct || !Array.isArray(stats.mocks))
+  stats = { attempted: {}, correct: {}, mocks: [], bank: BANK_VERSION };
+
+function saveStats(){ try { store.setItem('gateStats', JSON.stringify(stats)); } catch (e) { /* non-fatal */ } }
+function toast(msg,ms){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms||2200); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function fmtTime(s){ const m=Math.floor(s/60), sec=s%60; return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'); }
+
+// Countdown to GATE 2027 — CS1 & CS2 on Saturday 6 Feb 2027 (IIT Madras), CS3 on 7 Feb
+(function(){ const target=new Date('2027-02-06T09:00:00'); const now=new Date(); const days=Math.ceil((target-now)/86400000); document.getElementById('countdownDays').textContent=days>0?days:0; })();
+
+// ============ NAVIGATION ============
+function showView(view){
+  currentView=view;
+  ['dashboard','yearwise','subjectwise','mock','browse','test','result'].forEach(v=>{
+    document.getElementById('view-'+v).classList.toggle('hidden', v!==view);
+  });
+  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+  if(view==='dashboard') renderDashboard();
+  if(view==='yearwise') renderYearwise();
+  if(view==='subjectwise') renderSubjects();
+  if(view==='mock'){ renderMockPapers(); renderMockHistory(); }
+  if(view==='browse') renderBrowse();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#mainNav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+
+// ============ DASHBOARD ============
+function renderDashboard(){
+  const total=QB.length;
+  const attemptedIds=Object.keys(stats.attempted);
+  const correctCount=Object.values(stats.correct).filter(Boolean).length;
+  const acc=attemptedIds.length? Math.round(correctCount/attemptedIds.length*100):null;
+  const ys=yearsOf();
+  document.getElementById('hsTotal').textContent=total;
+  document.getElementById('hsAttempted').textContent=attemptedIds.length;
+  document.getElementById('hsAccuracy').textContent=acc!==null?acc+'%':'—';
+  document.getElementById('hsMocks').textContent=stats.mocks.length;
+  document.getElementById('stTotal').textContent=total;
+  document.getElementById('stCorrect').textContent=correctCount;
+  document.getElementById('stCorrectSub').textContent=attemptedIds.length? `${correctCount} correct out of ${attemptedIds.length} attempted`:'Start practicing to track';
+  document.getElementById('stAccuracy').textContent=acc!==null?acc+'%':'—';
+  const sub=document.getElementById('stTotalSub');
+  if(sub && total) sub.textContent=`${PAPERS.length} papers • ${ys.length} years • ${ys[ys.length-1]}–${ys[0]}` +
+    (BANK_MODE==='real' ? ' • official archive' : ' • ⚠ sample bank');
+  if(stats.mocks.length){
+    const best=Math.max(...stats.mocks.map(m=>m.score));
+    const bestMock=stats.mocks.find(m=>m.score===best);
+    document.getElementById('stBest').textContent=best.toFixed(1);
+    document.getElementById('stBestSub').textContent=`${bestMock.type} • ${bestMock.date}`;
+  }
+  // Subjects
+  const dash=document.getElementById('dashSubjects'); dash.innerHTML='';
+  Object.entries(SUBJECTS).forEach(([key,s])=>{
+    const qs=QB.filter(q=>q.subject===key);
+    if(!qs.length) return;
+    const att=qs.filter(q=>stats.attempted[q.id]).length;
+    const pct=qs.length?Math.round(att/qs.length*100):0;
+    const div=document.createElement('div'); div.className='subject-card';
+    div.innerHTML=`<div class="s-icon" style="background:${s.color}">${s.icon}</div><h4>${s.name}</h4><p>${s.desc}</p><div class="progress"><div style="width:${pct}%;background:var(--primary)"></div></div><div class="meta"><span>${qs.length} PYQs</span><span>${att} done • ${pct}%</span></div>`;
+    div.onclick=()=>{ selectedSubject=key; showView('subjectwise'); renderSubjectDetail(key); };
+    dash.appendChild(div);
+  });
+  // Years (papers)
+  const ygrid=document.getElementById('dashYears'); ygrid.innerHTML='';
+  ys.slice(0,18).forEach(y=>{
+    const qs=QB.filter(q=>q.year===y);
+    const sets=papersOfYear(y).filter(p=>p.qs.length>3);
+    const att=qs.filter(q=>stats.attempted[q.id]).length;
+    const div=document.createElement('div'); div.className='year-card';
+    div.innerHTML=`<div class="flex" style="justify-content:space-between"><span class="y">${y}</span><span class="tag" style="background:#eef2ff;color:#4338ca">${qs.length} Qs</span></div><p class="text-muted" style="margin:8px 0">${sets.length>1?sets.map(p=>'Set '+p.set).join(' + ')+' papers':(sets.length? 'Full paper':'Question bank')} • ${att} attempted</p><div class="progress"><div style="width:${qs.length?att/qs.length*100:0}%;background:var(--accent)"></div></div><div class="mt"><span class="btn btn-dark btn-sm">Open ${y} →</span></div>`;
+    div.onclick=()=>{ selectedYear=y; selectedSet=null; showView('yearwise'); };
+    ygrid.appendChild(div);
+  });
+}
+
+// ============ YEARWISE ============
+function renderYearwise(){
+  const years=yearsOf();
+  if(!years.length) return;
+  if(!years.includes(selectedYear)) selectedYear=years[0];
+  const pills=document.getElementById('yearPills'); pills.innerHTML='';
+  years.forEach(y=>{
+    const n=QB.filter(q=>q.year===y).length;
+    const b=document.createElement('button'); b.className='pill'+(y===selectedYear?' active':'');
+    b.innerHTML=`${y} <span style="opacity:.6;font-weight:600">${n}</span>`;
+    b.onclick=()=>{ selectedYear=y; selectedSet=null; renderYearwise(); };
+    pills.appendChild(b);
+  });
+  const ps=papersOfYear(selectedYear);
+  const sp=document.getElementById('setPills');
+  if(ps.length>1){
+    if(!ps.some(p=>String(p.set||'')===String(selectedSet||''))) selectedSet=ps[0].set;
+    sp.classList.remove('hidden');
+    sp.innerHTML='<span style="font-weight:800;font-size:13px;color:var(--muted);margin-right:4px">Set:</span>'+ps.map(p=>`<button class="pill${String(p.set||'')===String(selectedSet||'')?' active':''}" onclick="pickSet('${p.set||''}')">${p.set?('Set '+p.set):'Full paper'} · ${p.total} Qs</button>`).join('');
+  } else { sp.classList.add('hidden'); sp.innerHTML=''; selectedSet=(ps[0]&&ps[0].set)||null; }
+  const subjSel=document.getElementById('yearSubjectFilter');
+  if(subjSel.options.length<=1){ Object.entries(SUBJECTS).forEach(([k,s])=>{ const o=document.createElement('option'); o.value=k; o.textContent=s.name; subjSel.appendChild(o); }); }
+  let all=paperQuestions(selectedYear, selectedSet);
+  let qs=all.slice();
+  const search=(document.getElementById('yearSearch').value||'').toLowerCase();
+  const typeF=document.getElementById('yearTypeFilter').value;
+  const subjF=document.getElementById('yearSubjectFilter').value;
+  if(search) qs=qs.filter(q=>q.q.toLowerCase().includes(search)||String(q.topic||'').toLowerCase().includes(search));
+  if(typeF) qs=qs.filter(q=>q.type===typeF);
+  if(subjF) qs=qs.filter(q=>q.subject===subjF);
+  const tcnt={MCQ:all.filter(q=>q.type==='MCQ').length, MSQ:all.filter(q=>q.type==='MSQ').length, NAT:all.filter(q=>q.type==='NAT').length};
+  const m1=all.filter(q=>q.marks===1).length, m2=all.length-m1;
+  const verified=all.filter(q=>q.checked).length;
+  document.getElementById('yearInfo').innerHTML=`<div class="q-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+        <div>
+          <h4 style="font-weight:900;font-size:19px">GATE CS ${selectedYear}${selectedSet?' • Set '+selectedSet:''}</h4>
+          <p class="text-muted">${all.length} questions • ${all.reduce((a,q)=>a+q.marks,0)} marks • GA ${all.filter(isGA).length} + Technical ${all.filter(q=>!isGA(q)).length} • MCQ ${tcnt.MCQ} / MSQ ${tcnt.MSQ} / NAT ${tcnt.NAT} • ${m1}×1M + ${m2}×2M</p>
+          <p class="text-muted" style="font-size:13px">${all.filter(q=>q.exp).length} with step solutions${verified?` • ${verified} cross-checked against the official IIT answer key`:''}</p>
+        </div>
+        <div class="flex" style="flex-wrap:wrap;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="startYearPaper()">▶ Attempt Full Paper (${Math.round(timeFor(all.length)/60)} min)</button>
+          <button class="btn btn-outline btn-sm" onclick="startYearPractice()">Practice Mode</button>
+        </div>
+      </div>
+      ${ps.length>1?`<div class="splitbar">${ps.map(p=>`<button class="btn btn-outline btn-sm" onclick="pickSet('${p.set||''}');startSetPaper('${p.set||''}')">Attempt Set ${p.set||'1'}</button>`).join('')}</div>`:''}
+    </div>`;
+  const list=document.getElementById('yearQuestions'); list.innerHTML='';
+  if(!qs.length){ list.innerHTML='<div class="empty">No questions match your filters.</div>'; return; }
+  qs.forEach(q=>list.appendChild(questionCard(q,true)));
+}
+function pickSet(s){ selectedSet=s||null; renderYearwise(); }
+function startSetPaper(s){ selectedSet=s||null; startYearPaper(); }
+function startYearPaper(){
+  if(BANK_MODE==='sample'){ toast('Sample bank only — data/pyq.js or pyq.json not found next to index.html', 6000); return; }
+  const qs=paperQuestions(selectedYear, selectedSet);
+  if(!qs.length){ toast('No questions for this paper in the archive'); return; }
+  startTest(qs, `GATE CS ${selectedYear}${selectedSet?' Set '+selectedSet:''} — Full Paper`, timeFor(qs.length), 'mock');
+}
+function startYearPractice(){
+  const qs=paperQuestions(selectedYear, selectedSet);
+  if(!qs.length){ toast('No questions for this paper in the archive'); return; }
+  startTest(shuffle([...qs]), `GATE CS ${selectedYear}${selectedSet?' Set '+selectedSet:''} — Shuffle Practice`, timeFor(qs.length), 'practice');
+}
+
+// ============ SUBJECTWISE ============
+function renderSubjects(){
+  const grid=document.getElementById('allSubjects'); grid.innerHTML='';
+  Object.entries(SUBJECTS).forEach(([key,s])=>{
+    const qs=QB.filter(q=>q.subject===key);
+    const uniq=dedupe(qs);
+    const att=qs.filter(q=>stats.attempted[q.id]).length;
+    const cor=qs.filter(q=>stats.correct[q.id]).length;
+    const pct=qs.length?Math.round(att/qs.length*100):0;
+    const div=document.createElement('div'); div.className='subject-card';
+    div.innerHTML=`<div class="s-icon" style="background:${s.color}">${s.icon}</div><h4>${s.name}</h4><p>${s.desc}</p><div class="progress"><div style="width:${pct}%;background:var(--primary)"></div></div><div class="meta"><span>${qs.length} PYQs • ${cor} correct</span><span>${uniq.length} unique • ${pct}%</span></div>`;
+    div.onclick=()=>renderSubjectDetail(key);
+    grid.appendChild(div);
+  });
+  if(selectedSubject) renderSubjectDetail(selectedSubject);
+}
+function renderSubjectDetail(key){
+  selectedSubject=key; selectedTopic=selectedTopic||null;
+  const s=SUBJECTS[key];
+  const all=QB.filter(q=>q.subject===key).sort((a,b)=>b.year-a.year || (a.qno||0)-(b.qno||0));
+  const topics=new Map();
+  all.forEach(q=>{ const t=q.topic||'General'; topics.set(t,(topics.get(t)||0)+1); });
+  const tl=[...topics.entries()].sort((a,b)=>b[1]-a[1]);
+  const qs=selectedTopic? all.filter(q=>(q.topic||'General')===selectedTopic) : all;
+  const shown=dedupe(qs);
+  const el=document.getElementById('subjectDetail');
+  el.innerHTML=`
+    <div class="q-card" style="border-left:6px solid var(--primary)">
+      <div class="flex" style="justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div>
+          <h3 style="font-weight:900;font-size:20px">${s.icon} ${s.name}</h3>
+          <p class="text-muted">${all.length} PYQs (${all.filter(q=>q.year>=2014).length} from 2014–2026 papers) • ${shown.length} unique questions • ${all.reduce((a,q)=>a+q.marks,0)} marks</p>
+        </div>
+        <div class="flex" style="flex-wrap:wrap;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="startSubjectPractice('${key}')">▶ Practice ${Math.min(shown.length,30)} Unique</button>
+          <button class="btn btn-outline btn-sm" onclick="startSubjectMock('${key}')">Subject Mock (20 Qs)</button>
+        </div>
+      </div>
+      ${tl.length>1?`<div class="pills mt" style="margin-top:14px"><button class="pill small${!selectedTopic?' active':''}" onclick="pickTopic('')">All topics</button>${tl.map(([t,n])=>`<button class="pill small${selectedTopic===t?' active':''}" onclick="pickTopic('${t.replace(/'/g,"\\'")}')">${t} · ${n}</button>`).join('')}</div>`:''}
+    </div>
+    <div class="q-list">${shown.slice(0,40).map(q=>questionCardHTML(q,true)).join('')}${shown.length>40?`<div class="empty">Showing first 40 of ${shown.length}. Use “Practice” to attempt them all.</div>`:''}</div>`;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function pickTopic(t){ selectedTopic=t||null; renderSubjectDetail(selectedSubject); }
+function startSubjectPractice(key){
+  const qs=dedupe(QB.filter(q=>q.subject===key)).sort((a,b)=>b.year-a.year);
+  const set=qs.slice(0,30);
+  startTest(set, `${SUBJECTS[key].name} — Practice (${set.length} Unique PYQs)`, timeFor(set.length), 'practice');
+}
+function startSubjectMock(key){
+  const pool=dedupe(QB.filter(q=>q.subject===key));
+  const set=shuffle([...pool]).slice(0,20);
+  if(!set.length){ toast('No questions in this subject yet'); return; }
+  startTest(set, `${SUBJECTS[key].name} — Subject Mock`, 45*60, 'mock');
+}
+
+// ============ BROWSE ============
+function initBrowseFilters(){
+  const ySel=document.getElementById('browseYear');
+  if(ySel.dataset.n!=='1'){ ySel.dataset.n='1'; ySel.innerHTML='<option value="">All Years</option>'; yearsOf().forEach(y=>{ const o=document.createElement('option'); o.value=y; o.textContent=y; ySel.appendChild(o); }); }
+  const sSel=document.getElementById('browseSubject');
+  if(sSel.dataset.n!=='1'){ sSel.dataset.n='1'; Object.entries(SUBJECTS).forEach(([k,s])=>{ const o=document.createElement('option'); o.value=k; o.textContent=s.name; sSel.appendChild(o); }); }
+}
+function resetBrowse(){
+  ['browseSearch','browseYear','browseSubject','browseType','browseDiff','browseMarks','browseSolved'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
+  browsePage=0; renderBrowse();
+}
+function renderBrowse(){
+  initBrowseFilters();
+  const search=(document.getElementById('browseSearch').value||'').toLowerCase();
+  const y=document.getElementById('browseYear').value;
+  const s=document.getElementById('browseSubject').value;
+  const t=document.getElementById('browseType').value;
+  const d=document.getElementById('browseDiff').value;
+  const mk=document.getElementById('browseMarks')? document.getElementById('browseMarks').value:'';
+  const sv=document.getElementById('browseSolved')? document.getElementById('browseSolved').value:'';
+  browseFiltered=QB.filter(q=>{
+    if(y && q.year!=y) return false;
+    if(s && q.subject!==s) return false;
+    if(t && q.type!==t) return false;
+    if(d && q.difficulty!==d) return false;
+    if(mk && String(q.marks)!==mk) return false;
+    if(sv==='yes' && !q.exp) return false;
+    if(sv==='no' && q.exp) return false;
+    if(search){
+      const hay=(q.q+' '+q.options.join(' ')+' '+(q.topic||'')+' '+(q.exp||'')).toLowerCase();
+      if(!hay.includes(search)) return false;
+    }
+    return true;
+  }).sort((a,b)=>b.year-a.year || (a.qno||0)-(b.qno||0));
+  const pages=Math.max(1,Math.ceil(browseFiltered.length/BROWSE_PAGE));
+  if(browsePage>=pages) browsePage=pages-1; if(browsePage<0) browsePage=0;
+  const from=browsePage*BROWSE_PAGE, slice=browseFiltered.slice(from, from+BROWSE_PAGE);
+  document.getElementById('browseCount').textContent=`${browseFiltered.length} of ${QB.length} questions • showing ${from+1}–${from+slice.length}`;
+  const list=document.getElementById('browseList'); list.innerHTML='';
+  if(!browseFiltered.length){ list.innerHTML='<div class="empty">No questions found. Try different filters.</div>'; document.getElementById('browsePager').innerHTML=''; return; }
+  slice.forEach(q=>list.appendChild(questionCard(q,true)));
+  document.getElementById('browsePager').innerHTML=`
+    <button class="btn btn-outline btn-sm" ${browsePage===0?'disabled style="opacity:.4"':''} onclick="browseGo(-1)">← Prev</button>
+    <b>Page ${browsePage+1} / ${pages}</b>
+    <button class="btn btn-outline btn-sm" ${browsePage>=pages-1?'disabled style="opacity:.4"':''} onclick="browseGo(1)">Next →</button>
+    <button class="btn btn-indigo btn-sm" onclick="startFilteredPractice()">▶ Practice these ${browseFiltered.length}</button>`;
+}
+function browseGo(d){ browsePage+=d; renderBrowse(); window.scrollTo({top:0,behavior:'smooth'}); }
+function startFilteredPractice(){
+  if(!browseFiltered.length){ toast('No questions to practice'); return; }
+  const set=dedupe(browseFiltered).slice(0,60);
+  startTest(shuffle([...set]), `Filtered Practice (${set.length} Qs)`, timeFor(set.length), 'practice');
+}
+
+// ============ QUESTION CARD (Browse) ============
+function questionCard(q, showSolution){
+  const div=document.createElement('div'); div.className='q-card'; div.innerHTML=questionCardHTML(q,showSolution); return div;
+}
+function questionCardHTML(q, showSolution){
+  const s=SUBJECTS[q.subject]||{name:q.subject,icon:'📘',color:'#f1f5f9',desc:''};
+  const attempted=stats.attempted[q.id];
+  const correct=stats.correct[q.id];
+  let status='';
+  if(attempted!==undefined) status=correct? ' <span class="badge" style="background:#dcfce7;color:#166534">✓ Correct</span>' : ' <span class="badge" style="background:#fee2e2;color:#991b1b">✗ Wrong</span>';
+  let opts='';
+  if(q.type==='NAT'){
+    opts=`<div class="options"><div style="padding:12px;background:#f8fafc;border-radius:10px;font-weight:700">Numerical Answer Type — official answer: <span style="color:var(--primary)">${natText(q)}</span>${q.mta?' <span class="text-muted" style="font-weight:600">(question cancelled by the institute)</span>':(q.range&&q.range[0]!==q.range[1]?' <span class="text-muted" style="font-weight:600">(range accepted)</span>':'')}</div></div>`;
+  } else {
+    opts='<div class="options">'+q.options.map((op,i)=>{
+      let cls='';
+      if(showSolution){ if(q.mta) cls=''; else if(q.answer.includes(i)) cls=' correct'; }
+      return `<div class="option ${cls}"><span class="opt-label">${String.fromCharCode(65+i)}</span><span>${op}</span></div>`;
+    }).join('')+'</div>';
+  }
+  const sol=showSolution? (q.exp? `<div class="solution"><b>Solution:</b> ${q.exp}${q.alt?`<br><b>Also accepted:</b> ${q.alt.map(a=>a.map(i=>String.fromCharCode(65+i)).join(', ')).join('  or  ')}`:''}</div>`:srcNote(q)) : '';
+  return `
+    <div class="q-meta">
+      <span class="badge badge-year">${q.year}${q.set?' • S'+q.set:''}</span>
+      ${q.qno?`<span class="badge" style="background:#f1f5f9;color:#475569">Q${q.qno}</span>`:''}
+      <span class="badge badge-subject">${s.icon} ${s.name}</span>
+      ${q.topic?`<span class="mini">${q.topic}</span>`:''}
+      <span class="badge badge-marks">${q.marks} Mark${q.marks>1?'s':''}</span>
+      <span class="badge badge-type">${q.type}</span>${mtaBadge(q)}
+      <span class="badge badge-diff">${q.difficulty}</span>
+      ${q.checked?'<span class="badge tag-verified">✓ IIT key</span>':''}
+      ${status}
+    </div>
+    <div class="q-text">${q.q}</div>
+    ${opts}
+    ${sol}
+    <div class="q-actions">
+      <button class="btn btn-outline btn-sm" onclick="practiceSingle(${q.id})">▶ Practice This</button>
+    </div>`;
+}
+function practiceSingle(id){
+  const q=QB.find(x=>x.id===id);
+  startTest([q], `Single Question — ${SUBJECTS[q.subject].name} ${q.year}`, 5*60, 'practice');
+}
+
+// ============ TEST ENGINE ============
+function startTest(set, title, seconds, mode){
+  testSet=set; testTitle=title; testMode=mode;
+  testIndex=0; testAnswers={}; testMarked=new Set(); testVisited=new Set([0]);
+  timeLeft=seconds;
+  document.getElementById('testTitle').textContent=title;
+  document.getElementById('testSubtitle').textContent=`${set.length} Questions • ${set.reduce((a,q)=>a+q.marks,0)} Marks • ${mode.toUpperCase()} Mode`;
+  showView('test');
+  renderTestQuestion();
+  renderPalette();
+  clearInterval(timerInterval);
+  updateTimer();
+  timerInterval=setInterval(()=>{
+    timeLeft--; updateTimer();
+    if(timeLeft<=0){ clearInterval(timerInterval); toast('Time up! Auto-submitting...'); submitTest(); }
+  },1000);
+}
+function updateTimer(){
+  const el=document.getElementById('timerDisplay');
+  el.textContent=fmtTime(Math.max(0,timeLeft));
+  el.classList.toggle('danger', timeLeft<300);
+}
+function renderTestQuestion(){
+  const q=testSet[testIndex];
+  testVisited.add(testIndex);
+  document.getElementById('testProgressText').textContent=`Q ${testIndex+1} / ${testSet.length}`;
+  const s=SUBJECTS[q.subject];
+  const saved=testAnswers[q.id];
+  let body=`
+    <div class="q-meta">
+      <span class="badge badge-year">${q.year}</span>
+      <span class="badge badge-subject">${s.icon} ${s.name}</span>
+      <span class="badge badge-marks">${q.marks} Mark${q.marks>1?'s':''}</span>
+      <span class="badge badge-type">${q.type}</span>${mtaBadge(q)}
+      <span class="badge badge-diff">${q.difficulty}</span>
+      ${testMarked.has(testIndex)?'<span class="badge" style="background:#fae8ff;color:#86198f">🔖 Marked</span>':''}
+    </div>
+    <div class="q-text" style="font-size:17px">${q.q}</div>`;
+  if(q.type==='NAT'){
+    body+=`<div style="margin-top:18px"><label style="font-weight:700;font-size:14px">Enter your answer (NAT):</label><br><input class="nat-input" id="natInput" type="text" inputmode="decimal" placeholder="e.g. 42 or 0.1667" value="${saved!==undefined?saved:''}"></div>`;
+  } else if(q.type==='MSQ'){
+    body+='<div class="options">'+q.options.map((op,i)=>{
+      const sel=saved && saved.includes(i);
+      return `<div class="option ${sel?'selected':''}" onclick="selectOption(${i})"><span class="opt-label">${String.fromCharCode(65+i)}</span><span>${op}</span></div>`;
+    }).join('')+'</div><p class="text-muted" style="margin-top:10px;font-size:13px">MSQ: Multiple options may be correct. No negative marking.</p>';
+  } else {
+    body+='<div class="options">'+q.options.map((op,i)=>{
+      const sel=saved===i;
+      return `<div class="option ${sel?'selected':''}" onclick="selectOption(${i})"><span class="opt-label">${String.fromCharCode(65+i)}</span><span>${op}</span></div>`;
+    }).join('')+'</div>';
+  }
+  document.getElementById('testBody').innerHTML=body;
+  renderPalette();
+}
+function selectOption(i){
+  const q=testSet[testIndex];
+  if(q.type==='MSQ'){
+    let cur=testAnswers[q.id]||[];
+    if(cur.includes(i)) cur=cur.filter(x=>x!==i); else cur.push(i);
+    testAnswers[q.id]=cur;
+  } else {
+    testAnswers[q.id]=i;
+  }
+  renderTestQuestion();
+}
+function clearCurrentAnswer(){
+  const q=testSet[testIndex];
+  delete testAnswers[q.id];
+  renderTestQuestion(); toast('Response cleared');
+}
+function toggleMark(){
+  if(testMarked.has(testIndex)) testMarked.delete(testIndex); else testMarked.add(testIndex);
+  renderTestQuestion();
+}
+function nextQuestion(){ if(testIndex<testSet.length-1){ testIndex++; renderTestQuestion(); } else toast('Last question — submit to see result'); }
+function prevQuestion(){ if(testIndex>0){ testIndex--; renderTestQuestion(); } }
+function goToQuestion(i){ testIndex=i; renderTestQuestion(); }
+function renderPalette(){
+  const grid=document.getElementById('paletteGrid'); grid.innerHTML='';
+  let answered=0, marked=0;
+  testSet.forEach((q,i)=>{
+    const ans=testAnswers[q.id];
+    const hasAns=ans!==undefined && !(Array.isArray(ans)&&ans.length===0) && ans!=='';
+    const isMarked=testMarked.has(i);
+    if(hasAns) answered++; if(isMarked) marked++;
+    let cls='pal-btn';
+    if(hasAns && isMarked) cls+=' answered-marked';
+    else if(hasAns) cls+=' answered';
+    else if(isMarked) cls+=' marked';
+    if(i===testIndex) cls+=' current';
+    const b=document.createElement('button'); b.className=cls; b.textContent=i+1; b.onclick=()=>goToQuestion(i);
+    grid.appendChild(b);
+  });
+  document.getElementById('paletteCount').textContent=`${answered} / ${testSet.length} answered`;
+  document.getElementById('paletteSummary').innerHTML=`<b>Answered:</b> ${answered} &nbsp;•&nbsp; <b>Marked:</b> ${marked} &nbsp;•&nbsp; <b>Remaining:</b> ${testSet.length-answered}`;
+}
+function confirmSubmit(){
+  const answered=Object.keys(testAnswers).length;
+  if(answered<testSet.length && !confirm(`You have answered ${answered}/${testSet.length} questions. Submit anyway?`)) return;
+  submitTest();
+}
+function exitTest(){ clearInterval(timerInterval); showView('dashboard'); toast('Test exited'); }
+function isCorrect(q, ans){
+  if(ans===undefined) return false;
+  if(q.mta) return true;          // marks to all: any attempt earns the full marks
+  if(q.type==='NAT'){
+    const v=parseFloat(ans); if(isNaN(v)) return false;
+    const inR=(lo,hi)=>{ const pad=Math.max(0.005, Math.abs(hi)*1e-6); return v>=lo-pad && v<=hi+pad; };
+    if(q.ranges && q.ranges.length) return q.ranges.some(r=>inR(Number(r[0]),Number(r[1])));
+    if(q.range && q.range.length===2) return inR(Number(q.range[0]), Number(q.range[1]));
+    const a=Number(q.answer[0]);
+    return Math.abs(v-a)<=0.01*Math.max(1,Math.abs(a)) || Math.abs(v-a)<0.02;
+  }
+  if(q.type==='MSQ'){
+    if(!Array.isArray(ans)||!ans.length) return false;
+    const key=[...ans].sort((x,y)=>x-y).join(',');
+    const sets=[...(q.answer||[])].sort((x,y)=>x-y).join(',');
+    if(key===sets) return true;
+    return (q.alt||[]).some(a2=>[...a2].sort((x,y)=>x-y).join(',')===key);
+  }
+  return ans===q.answer[0];
+}
+function submitTest(){
+  clearInterval(timerInterval);
+  let score=0, maxMarks=testSet.reduce((a,q)=>a+q.marks,0), correct=0, wrong=0, skipped=0;
+  const results=testSet.map(q=>{
+    const ans=testAnswers[q.id];
+    const skippedQ=ans===undefined || (Array.isArray(ans)&&!ans.length) || ans==='';
+    const corr=!skippedQ && isCorrect(q,ans);
+    let marks=0;
+    if(skippedQ){ skipped++; marks=0; }
+    else if(corr){ correct++; marks=q.marks; }
+    else { wrong++; if(q.type==='MCQ') marks= q.marks===1? -0.33 : -0.66; else marks=0; }
+    score+=marks;
+    // update global stats
+    stats.attempted[q.id]=true;
+    if(corr) stats.correct[q.id]=true; else if(stats.correct[q.id]!==true) stats.correct[q.id]=false;
+    return {q, ans, correct:corr, skipped:skippedQ, marks};
+  });
+  saveStats();
+  if(testMode==='mock'){
+    stats.mocks.push({score:Math.round(score*10)/10, max:maxMarks, type:testTitle, date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}), correct, total:testSet.length});
+    saveStats();
+  }
+  renderResult(score,maxMarks,correct,wrong,skipped,results);
+  showView('result');
+}
+
+// ============ RESULT ============
+function renderResult(score,maxMarks,correct,wrong,skipped,results){
+  const pct=maxMarks? Math.max(0,Math.round(score/maxMarks*100)):0;
+  const timeTaken = testSet.length*3*60 - timeLeft;
+  // subject breakdown
+  const bySub={};
+  results.forEach(r=>{
+    const k=r.q.subject;
+    if(!bySub[k]) bySub[k]={got:0,max:0,total:0,correct:0};
+    bySub[k].max+=r.q.marks; bySub[k].got+=r.marks; bySub[k].total++; if(r.correct) bySub[k].correct++;
+  });
+  const bars=Object.entries(bySub).map(([k,v])=>{
+    const p=v.max? Math.max(0,Math.round(v.got/v.max*100)):0;
+    const col=p>=60?'var(--green)':p>=30?'var(--accent)':'var(--red)';
+    return `<div class="bar-row"><span class="name">${SUBJECTS[k].icon} ${SUBJECTS[k].name}</span><span class="track"><span class="fill" style="width:${p}%;background:${col};display:block"></span></span><span style="width:90px;text-align:right;font-weight:700">${v.got.toFixed(1)}/${v.max}</span></div>`;
+  }).join('');
+  const review=results.map((r,i)=>{
+    const q=r.q; const s=SUBJECTS[q.subject];
+    let userAns='—';
+    if(!r.skipped){
+      if(q.type==='NAT') userAns=r.ans + (q.range?` <span class="text-muted">(accepted ${natText(q)})</span>`:'');
+      else if(Array.isArray(r.ans)) userAns=r.ans.map(x=>String.fromCharCode(65+x)).join(', ');
+      else userAns=String.fromCharCode(65+r.ans);
+    }
+    const correctAns=ansText(q);
+    const badge=r.skipped? '<span class="badge" style="background:#f1f5f9">Skipped</span>' : r.correct? '<span class="badge" style="background:#dcfce7;color:#166534">✓ Correct</span>' : '<span class="badge" style="background:#fee2e2;color:#991b1b">✗ Wrong</span>';
+    let opts='';
+    if(q.type!=='NAT'){
+      opts='<div class="options">'+q.options.map((op,oi)=>{
+        let cls='';
+        if(q.mta) cls=''; else if(q.answer.includes(oi)) cls=' correct';
+        else if(!r.skipped && Array.isArray(r.ans) && r.ans.includes(oi)) cls=' wrong';
+        else if(!r.skipped && r.ans===oi) cls=' wrong';
+        return `<div class="option ${cls}"><span class="opt-label">${String.fromCharCode(65+oi)}</span><span>${op}</span></div>`;
+      }).join('')+'</div>';
+    } else {
+      opts=`<div style="margin-top:10px;padding:12px;background:#f8fafc;border-radius:10px">Your answer: <b>${userAns}</b> &nbsp;•&nbsp; Correct: <b style="color:var(--green)">${correctAns}</b></div>`;
+    }
+    return `<div class="q-card">
+      <div class="q-meta"><span class="badge badge-year">${q.year}</span><span class="badge badge-subject">${s.name}</span><span class="badge badge-marks">${q.marks}M</span><span class="badge badge-type">${q.type}</span>${badge}<span style="margin-left:auto;font-weight:800;color:${r.marks>=0?'var(--green)':'var(--red)'}">${r.marks>0?'+':''}${r.marks.toFixed(2)}</span></div>
+      <div class="q-text">Q${i+1}${q.qno&&q.year>=2014?' (Paper Q'+q.qno+')':''}. ${q.q}</div>${opts}
+      ${q.exp?`<div class="solution"><b>Solution:</b> ${q.exp}</div>`:srcNote(q)}
+    </div>`;
+  }).join('');
+  document.getElementById('resultContent').innerHTML=`
+    <div class="result-hero">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center">
+        <div>
+          <div style="font-size:13px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:.08em">${testTitle}</div>
+          <div class="score-big">${score.toFixed(1)} <span style="font-size:22px;color:#94a3b8">/ ${maxMarks}</span></div>
+          <div style="color:#cbd5e1;margin-top:6px">${pct}% • ${correct} correct • ${wrong} wrong • ${skipped} skipped • Time: ${fmtTime(Math.max(0,timeTaken))}</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="showView('mock')">New Mock →</button>
+          <button class="btn btn-white" onclick="showView('dashboard')">Dashboard</button>
+        </div>
+      </div>
+      <div style="margin-top:20px;background:rgba(255,255,255,.08);border-radius:14px;padding:16px">
+        <h4 style="font-weight:800;margin-bottom:10px">Subject-wise Performance</h4>${bars}
+      </div>
+    </div>
+    <div class="section-head"><div><h3>📝 Detailed Review</h3><p>Check every question with solution</p></div></div>
+    <div class="q-list">${review}</div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ============ MOCK ============
+function openMockModal(type){
+  pendingMockType=type;
+  const modal=document.getElementById('mockModal');
+  const title=document.getElementById('modalTitle');
+  const desc=document.getElementById('modalDesc');
+  const subjWrap=document.getElementById('modalSubjectWrap');
+  const subjSel=document.getElementById('modalSubject');
+  if(subjSel.options.length===0){ Object.entries(SUBJECTS).forEach(([k,s])=>{ const o=document.createElement('option'); o.value=k; o.textContent=s.name; subjSel.appendChild(o); }); }
+  const paperCount=PAPERS.filter(p=>p.qs.length>=20).length;
+  if(type==='sprint'){ title.textContent='⚡ Sprint Mock — 15 Qs'; desc.textContent='15 random real PYQs from across the archive • ~25 marks • 30 minutes.'; subjWrap.classList.add('hidden'); }
+  if(type==='full'){ title.textContent='🎯 Full GATE Mock — 65 Qs'; desc.textContent=`Blueprint mix drawn from ${QB.length} real PYQs: 5 GA×1M + 5 GA×2M + 25 Technical×1M + 30 Technical×2M = 100 marks • 180 minutes.`; subjWrap.classList.add('hidden'); }
+  if(type==='paper'){ title.textContent='📄 Real Past Paper'; desc.textContent=`Pick any of the ${paperCount} complete official papers (1987–2026) and attempt it in exam order with the 3-hour clock.`; subjWrap.classList.remove('hidden'); }
+  if(type==='subject'){ title.textContent='📈 Subject Mock — 20 Qs'; desc.textContent='20 unique PYQs from one subject • 45 minutes.'; subjWrap.classList.remove('hidden'); }
+  modal.classList.add('open');
+}
+function closeMockModal(){ document.getElementById('mockModal').classList.remove('open'); }
+function confirmMockStart(){
+  closeMockModal();
+  if(pendingMockType==='sprint'){
+    const set=shuffle([...QB]).filter(q=>q.options.length||q.type==='NAT').slice(0,15);
+    startTest(set,'Sprint Mock — 15 Real PYQs',30*60,'mock');
+  } else if(pendingMockType==='full'){
+    const set=fullBlueprintSet();
+    startTest(set,'Full GATE Mock — Blueprint 65 Qs',180*60,'mock');
+  } else if(pendingMockType==='paper'){
+    const subj=document.getElementById('modalSubject').value;
+    const pool=PAPERS.filter(p=>p.qs.length>=20);
+    const p=pool[Math.floor(Math.random()*pool.length)];
+    if(!p){ toast('No complete paper available'); return; }
+    startTest(p.qs, `${p.label} — Real Paper`, timeFor(p.qs.length), 'mock');
+  } else if(pendingMockType==='subject'){
+    const subj=document.getElementById('modalSubject').value;
+    const set=shuffle([...dedupe(QB.filter(q=>q.subject===subj))]).slice(0,20);
+    if(!set.length){ toast('No questions in this subject yet'); return; }
+    startTest(set,`${SUBJECTS[subj].name} — Subject Mock`,45*60,'mock');
+  }
+}
+function fullBlueprintSet(){
+  const pick=(arr,n)=>{ const a=shuffle([...arr]); return a.slice(0,n); };
+  const uniq=dedupe(QB);
+  let ga1=pick(uniq.filter(q=>isGA(q)&&q.marks===1),5);
+  let ga2=pick(uniq.filter(q=>isGA(q)&&q.marks===2),5);
+  let t1 =pick(uniq.filter(q=>!isGA(q)&&q.marks===1),25);
+  let t2 =pick(uniq.filter(q=>!isGA(q)&&q.marks===2),30);
+  let set=[...ga1,...ga2,...shuffle(t1),...shuffle(t2)];   // GA first, then technical — as in the real paper
+  if(set.length<60) set=shuffle([...pick(uniq.filter(isGA),10),...pick(uniq.filter(q=>!isGA(q)),55)]);
+  return set;
+}
+function startPaper(year,set){
+  const qs=paperQuestions(year,set);
+  if(!qs.length){ toast('Nothing saved for that paper'); return; }
+  startTest(qs, `GATE CS ${year}${set&&set!=='null'?' Set '+set:''} — Real Paper`, timeFor(qs.length), 'mock');
+}
+function renderMockPapers(){
+  const grid=document.getElementById('paperGrid'); if(!grid) return;
+  const ps=PAPERS.filter(p=>p.qs.length>=10);
+  const cnt=document.getElementById('paperCount');
+  if(cnt) cnt.textContent=`${ps.length} papers in the archive`;
+  if(!ps.length){ grid.innerHTML='<div class="empty">Paper index not ready.</div>'; return; }
+  grid.innerHTML=ps.map(p=>`<div class="paper-card" onclick="startPaper(${p.year},'${p.set||''}')">
+      <div class="py">${p.year}</div>
+      <div class="pm">${p.set?'Set '+p.set+' • ':''}${p.total} Qs • ${p.marks} Marks</div>
+      <div class="pt"><span class="mini">GA ${p.ga}</span><span class="mini">Tech ${p.total-p.ga}</span>${p.solved?`<span class="mini">${p.solved} solved</span>`:''}${p.verified?`<span class="mini tag-verified">${p.verified} key-verified</span>`:''}</div>
+    </div>`).join('');
+}
+function startRandomPractice(n){
+  const set=shuffle([...QB]).slice(0,n);
+  startTest(set,`Random Practice — ${n} Qs`, n*3*60, 'practice');
+}
+function renderMockHistory(){
+  const el=document.getElementById('mockHistory');
+  if(!stats.mocks.length){ el.innerHTML='<div class="empty">No mocks attempted yet. Start your first mock above!</div>'; return; }
+  el.innerHTML='<div class="q-list">'+[...stats.mocks].reverse().map(m=>`
+    <div class="q-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div><b>${m.type}</b><div class="text-muted" style="font-size:13px">${m.date} • ${m.correct}/${m.total} correct</div></div>
+      <div style="font-weight:900;font-size:22px;color:${m.score>=m.max*0.6?'var(--green)':'var(--accent)'}">${m.score.toFixed(1)}<span style="font-size:14px;color:var(--muted)"> / ${m.max}</span></div>
+    </div>`).join('')+'</div>';
+}
+function clearHistory(){ if(confirm('Clear all progress & mock history?')){ stats={attempted:{},correct:{},mocks:[]}; saveStats(); renderMockHistory(); toast('History cleared'); } }
+
+// Close modal on overlay click
+document.getElementById('mockModal').addEventListener('click',e=>{ if(e.target.id==='mockModal') closeMockModal(); });
+
+// Init — load the real archive, fall back to the sample bank if unavailable
+if(!selectedYear){ const _y=yearsOf(); selectedYear=_y.length?_y[0]:2026; }
+loadArchive();
+</script>
+</body>
+</html>

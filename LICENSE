@@ -1,0 +1,51 @@
+Source-Available License — GATE CSE PYQ Practice App
+
+Copyright (c) 2026 Ashutosh Yadav — https://github.com/AshutoshYadav-75
+
+1. WHAT THIS COVERS
+   This license applies to the original software in this repository: the application in
+   `index.html` (interface, quiz engine, scoring, mock-test builder), `serve.py`, the test
+   harnesses (`test_app.js`, `test_modes.js`, `fallback_test.js`), and the data-processing
+   scripts (`data/build_archive.py`, `data/parse.py`, `data/mathconv.py`,
+   `data/fetch_images.py`) written by the copyright holder.
+
+2. YOU MAY
+   - Download and run this software locally, for personal, non-commercial use.
+   - Study the source code.
+   - Share a link to this repository.
+   - Fix bugs for your own private use.
+
+3. YOU MAY NOT, WITHOUT WRITTEN PERMISSION FROM THE COPYRIGHT HOLDER
+   - Redistribute, rehost, republish or mirror this software or the packaged question bank
+     (`data/pyq.json`, `data/pyq.js`, `data/img/`) as your own project or website.
+   - Remove, obscure or edit the author credit, the copyright notices, or these metadata
+     fields: `meta.author`, `meta.license`, `meta.repository`.
+   - Sell it, bundle it into a paid product or course, or use it commercially in any form.
+   - Present a derivative as an official GATE product. This project is unofficial and is not
+     affiliated with, endorsed by, or approved by IIT, NCB-GATE or any GATE organising institute.
+
+4. THE QUESTION DATA IS NOT "OWNED" BY THE AUTHOR — AND NEITHER IS YOUR COPY
+   The exam questions, options and answer keys originate from the Graduate Aptitude Test in
+   Engineering, conducted by the Indian Institutes of Technology and the Indian Institute of
+   Science on behalf of the National Coordination Board – GATE, Ministry of Education,
+   Government of India. They are reproduced here only as an unofficial study aid.
+   Written solutions, subject/topic tags and figures for 2014-2026 derive from
+   https://github.com/anipriyo/gate-cse-pyq, and the 1987-2013 legacy corpus from
+   https://github.com/superawat/Gate_QA (GATE Overflow material). Neither project publishes an
+   open-data licence for its contents. Anyone reusing this repository inherits that
+   uncertainty, so no rights in the question content are granted or implied by this license.
+   If you are the rights holder of any portion and want it removed, open an issue on this
+   repository and it will be taken down.
+
+5. ATTRIBUTION THAT SURVIVES COPYING
+   Every copy of the app displays: "Built by Ashutosh Yadav · AshutoshYadav-75". The generated
+   data files carry author, licence and repository fields. Do not strip them.
+
+6. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING FITNESS FOR A PURPOSE AND ACCURACY. Answer keys are parsed from official
+   documents; exam bodies revise keys, and parsing can fail. Verify against the official
+   source before relying on any answer for scoring decisions.
+
+For permission beyond these terms: open an issue at
+https://github.com/AshutoshYadav-75 — or contact the repository owner.
