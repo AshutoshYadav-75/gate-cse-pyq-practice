@@ -17,12 +17,6 @@ before reusing or rehosting any of it.
 
 Plain HTML + JSON. **No build step, no framework, no CDN, no internet needed at runtime.**
 
-Two ways to use it:
-
-* **`gate-cse-single-file.zip`** — one `index.html` (10 MB) holding all 2,937 questions *and*
-  every figure as inlined data URIs. Nothing else to upload, so nothing can go missing.
-  Rebuild with `python3 scripts/make_standalone.py`, verify with
-  `node scripts/test_standalone.js` (13 checks, run against a folder containing only that file).
 * **this repository** — the same app with `data/` beside it: the question bank as JSON plus 768
   separate figure files, so the page loads ~5 MB instead of 10 and the figures are cached
   individually. Prefer this one if you want to rebuild the bank yourself.
@@ -53,35 +47,6 @@ gate-pyq-practice/
 ├── fallback_test.js      9 checks: the offline fallback path
 ├── verify_repair.js      proves the 2023 re-keying + marks-to-all rows reach the grader
 └── LICENSE / CREDITS.md  authorship, permitted use, data provenance
-```
-
-## Publish on GitHub Pages (5 minutes)
-
-Everything is relative-path, so it works at `https://<you>.github.io/<repo>/` without
-any base-path config. `.nojekyll` is included so Pages serves the files as-is.
-
-```bash
-cd gate-pyq-practice
-git init -b main
-git add index.html LICENSE CREDITS.md README.md serve.py \
-        .gitignore .nojekyll .vscode package.json \
-        test_app.js test_keys.js test_modes.js fallback_test.js verify_repair.js \
-        data/pyq.json data/pyq.js data/img data/README.md \
-        data/official_keys.json \
-        data/pdf_parsed.json data/build_archive.py data/mathconv.py data/parse.py \
-        data/keys.py data/export_keys.py data/official2023.py data/fetch_images.py
-git commit -m "GATE CSE PYQ practice app - 2937 questions, official papers 1987-2026"
-git remote add origin https://github.com/<you>/<repo>.git
-git push -u origin main
-```
-Then **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` /
-`/(root)` → Save**. Site goes live at `https://<you>.github.io/<repo>/` in a minute or two.
-
-Last, click **⚙ About** on the repo home and set the description to
-`GATE CSE previous-year question practice app — 2,937 real PYQs (1987–2026) with official IIT
-answer keys, each paper verified against the published key. Built by Ashutosh Yadav.` and the website to your Pages URL. Because `LICENSE` sits
-in the root, GitHub also shows a **License** label under the repo name — that is the provenance
-marker that travels with every fork.
 
 `.gitignore` deliberately keeps out the 33 MB of source PDFs, the 7 MB corpus snapshots
 and `node_modules` — the app runs from `data/pyq.json` / `data/pyq.js` alone (~7 MB repo).
