@@ -1,4 +1,5 @@
-# [GATE CSE PYQ Practice — offline web app](https://ashutoshyadav-75.github.io/gate-cse-pyq-practice/)
+# GATE CSE PYQ Practice — Offline Web Application 
+[![Live Demo](https://img.shields.io/badge/Live_App-Open-000000?style=flat-square)](https://ashutoshyadav-75.github.io/gate-cse-pyq-practice/)
 
 Practice **real GATE Computer Science previous-year questions**: 2,937 questions from
 40 years of official papers (1987–2026, 50 papers), with the IIT answer keys, subject +
